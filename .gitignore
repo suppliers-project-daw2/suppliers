@@ -1,0 +1,29 @@
+# Variables y temporales
+.env
+tmp/
+plan_*.md
+review.md
+*.log
+
+# Backend (Spring Boot / Maven)
+backend/target/
+backend/.classpath
+backend/.project
+backend/.settings/
+backend/.factorypath
+
+# Frontend (Angular)
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Tests (Playwright / Node)
+tests/node_modules/
+tests/test-results/
+tests/playwright-report/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.DS_Store
