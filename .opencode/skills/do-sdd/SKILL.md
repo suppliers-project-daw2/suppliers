@@ -11,11 +11,11 @@ allowed-tools: Bash(gh issue view *), Bash(git branch *), Bash(mvn *), Bash(npm 
 ### `spec create`
 - Obtiene el número del issue activo leyendo el nombre de la rama en el *worktree*.
 - Lee la información del issue mediante GitHub CLI (`gh issue view N`).
-- Encadena las cuatro fases de `cc-sdd` [25]:
+- Encadena las cuatro fases de `cc-sdd`:
   1. `/kiro-spec-init`: Inicializa el borrador.
   2. `/kiro-spec-requirements`: Redacta requisitos y criterios de aceptación comprobables con casos de error.
   3. `/kiro-spec-design -y`: Genera el diseño técnico leyendo previamente la arquitectura en `.kiro/steering/`.
-  4. `/kiro-spec-tasks -y`: Escribe la lista secuencial de tareas pequeñas [25, 26].
+  4. `/kiro-spec-tasks -y`: Escribe la lista secuencial de tareas pequeñas.
 - Guarda los archivos `requirements.md`, `design.md` y `tasks.md` en `.kiro/specs/<slug>-N/` y se detiene para la revisión humana.
 
 ### `spec impl`

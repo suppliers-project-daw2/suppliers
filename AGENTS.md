@@ -3,6 +3,12 @@
 ## 1. Visión General del Proyecto
 Este repositorio contiene la aplicación **Proveedores (Maderas del Turia)**, desarrollada en Angular y Spring Boot para la gestión de ventas de materias primas a fábricas de muebles con **stock real restrictivo**.
 
+### 1.1 Documentación del proyecto
+
+Lee `agents.config.js`: dice dónde está la wiki. Al empezar cualquier tarea, lee el `index.md` y el `wiki-read.md` de la wiki. Antes de escribir en la wiki, lee su `wiki-update.md`. Las decisiones nuevas van al fichero de decisiones de su tema o al `ADR.md` de su parte.
+
+La wiki está en `agents_wiki/` y usa OKF 0.3. Cuenta cómo es el proyecto ahora y por qué; el histórico está en Git. `.opencode/skills/` sigue siendo la fuente operativa de las skills y la wiki es su documentación.
+
 ---
 
 ## 2. Estructura del Repositorio
@@ -10,6 +16,8 @@ Este repositorio contiene la aplicación **Proveedores (Maderas del Turia)**, de
 proveedores/
 ├── AGENTS.md               # Memoria y reglas obligatorias para el agente de IA
 ├── README.md               # Documentación principal del proyecto
+├── agents.config.js        # Configuración del proyecto: carpeta de la wiki
+├── agents_wiki/            # Wiki OKF: documentación viva del proyecto
 ├── .opencode/skills/       # Skills activas: propias + Kiro (cc-sdd)
 ├── .kiro/
 │   ├── settings/templates/specs/   # Plantillas de requisitos, diseño y tareas
@@ -69,6 +77,7 @@ Reglas de uso:
 - `/do-sdd spec impl` invoca `/kiro-impl` sobre las tareas pendientes de `.kiro/specs/<slug>-N/tasks.md`.
 - **`/kiro-impl` no ejecuta Git**: solo marca tareas como `[x]`; deja los cambios sin commitear e indica al usuario que ejecute `/do-git-flow commit`. Las lecturas (`git status`, `git diff`) están permitidas; `git add`, `commit`, `push`, `branch`, `merge`, `rebase`, `stash` y `reset` están prohibidos fuera de `/do-git-flow`.
 - Las skills Kiro leen como contexto básico `.kiro/steering/product.md` (producto y alcance), `tech.md` (stack y arquitectura) y `structure.md` (estructura del repositorio). Las convenciones obligatorias siguen estando en `backend.md` y `frontend.md`.
+- La documentación de cada skill está migrada a la wiki como un tema en `agents_wiki/desarrollo/<skill>/`; `.opencode/skills/` sigue siendo su fuente operativa.
 
 ---
 

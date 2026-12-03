@@ -25,6 +25,8 @@ El repositorio de la aplicación unifica la capa backend y la capa frontend en u
 proveedores/
 ├── AGENTS.md               # Memoria y reglas de arquitectura para el agente de IA
 ├── README.md               # Documentación principal del proyecto
+├── agents.config.js        # Configuración del proyecto: carpeta de la wiki
+├── agents_wiki/            # Wiki OKF: documentación viva del proyecto
 ├── .opencode/skills/       # Skills activas: propias + Kiro
 ├── .kiro/                  # SDD (specs), steering y plantillas compartidas
 │   ├── settings/templates/specs/
@@ -76,6 +78,14 @@ Nota de infraestructura: La configuración de contenedores Docker y scripts de d
     4. Revisión de calidad: /do-code review antes de finalizar; escribe los hallazgos en review.md.
     5. Git: /kiro-impl no commitea: marca tareas y deja los cambios para /do-git-flow commit.
     6. Idioma: el agente piensa en inglés y responde en español; todo Markdown de las specs se escribe en el idioma configurado en spec.json.language.
+
+2.4. Wiki del proyecto
+
+    La documentación viva está en agents_wiki/, en formato OKF 0.3. agents.config.js declara la carpeta y AGENTS.md manda leer agents_wiki/index.md y agents_wiki/wiki-read.md al empezar cualquier tarea; antes de escribir se lee agents_wiki/wiki-update.md.
+
+    Cada skill activa se documenta como un tema en agents_wiki/desarrollo/<skill>/: su TEMA.md es la entrada y las instrucciones completas, referencias, plantillas y subagentes quedan en páginas internas con tags: [noindex]. .opencode/skills/ sigue siendo la fuente operativa.
+
+    Índice: agents_wiki/index.md. Reglas de la wiki: agents_wiki/OKF.md, wiki-read.md y wiki-update.md.
 
 3. Perfiles de Usuario y Funcionalidades
 Cliente (Fábrica de Muebles)
