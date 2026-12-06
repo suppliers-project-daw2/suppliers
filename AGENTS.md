@@ -18,7 +18,7 @@ proveedores/
 ├── README.md               # Documentación principal del proyecto
 ├── agents.config.js        # Configuración del proyecto: carpeta de la wiki
 ├── agents_wiki/            # Wiki OKF: documentación viva del proyecto
-├── .opencode/skills/       # Skills activas: propias + Kiro (cc-sdd)
+├── .opencode/skills/       # Skills activas del proyecto
 ├── .kiro/
 │   ├── settings/templates/specs/   # Plantillas de requisitos, diseño y tareas
 │   ├── specs/              # Especificaciones históricas por issue
@@ -54,37 +54,33 @@ Las convenciones detalladas de implementación están siempre en `backend.md` y 
 
 Todas las skills activas están en `.opencode/skills/`.
 
-**Skills propias**
-
 | Skill | Uso |
 |-------|-----|
-| `/do-sdd` | `spec create` (requisitos, diseño y tareas) y `spec impl` (implementación) |
-| `/do-code` | `impl <plan.md>` y `review` (subagente revisor → `review.md`) |
-| `/do-git-flow` | Único propietario de ramas, worktrees, commits, merges y publicación |
-| `k-calidad-codigo` | Calidad, legibilidad y olores de diseño; obligatoria en `/do-code review` |
-| `k-convenciones-backend` | Delega en `.kiro/steering/backend.md` (fuente de verdad) |
-| `k-convenciones-frontend` | Delega en `.kiro/steering/frontend.md` (fuente de verdad) |
+| `/do-sdd` | `spec create` (requisitos, diseño y tareas en `.kiro/specs/<slug>-N/`) y `spec impl` (implementación de tareas pendientes). |
+| `/do-code` | `impl <plan.md>` y `review` (subagente revisor → `review.md`). |
+| `/do-git-flow` | Único propietario de ramas, worktrees, commits, merges y publicación. |
+| `k-calidad-codigo` | Calidad, legibilidad y olores de diseño; obligatoria en `/do-code review`. |
+| `k-convenciones-backend` | Delega en `.kiro/steering/backend.md` (fuente de verdad). |
+| `k-convenciones-frontend` | Delega en `.kiro/steering/frontend.md` (fuente de verdad). |
 
-**Skills de Kiro instaladas con `npx cc-sdd@latest --opencode-skills --lang es`**
+**Skills importadas de `agent-kit` (en `.opencode/skills/`)**
 
-- Cadena de especificación: `kiro-spec-init`, `kiro-spec-requirements`, `kiro-spec-design`, `kiro-spec-tasks`.
-- Implementación y calidad: `kiro-impl`, `kiro-review`, `kiro-verify-completion`, `kiro-debug`, `kiro-validate-impl`.
-- No se instalaron `kiro-discovery`, `kiro-spec-quick`, `kiro-spec-batch`, `kiro-spec-status`, `kiro-steering`, `kiro-steering-custom`, `kiro-validate-gap` ni `kiro-validate-design`: no son necesarias para el flujo de este proyecto.
+- `global/k-wiki`: leer y escribir la wiki.
+
+El resto de skills del kit (Angular, Java, Playwright, planes) se importa solo cuando el issue lo necesite.
 
 Reglas de uso:
 - Cada skill es un directorio con `SKILL.md`; se seleccionan por su descripción y se leen solo las referencias necesarias.
-- `/do-sdd spec create` encadena `kiro-spec-init → kiro-spec-requirements → kiro-spec-design -y → kiro-spec-tasks -y` y se detiene para revisión humana.
-- `/do-sdd spec impl` invoca `/kiro-impl` sobre las tareas pendientes de `.kiro/specs/<slug>-N/tasks.md`.
-- **`/kiro-impl` no ejecuta Git**: solo marca tareas como `[x]`; deja los cambios sin commitear e indica al usuario que ejecute `/do-git-flow commit`. Las lecturas (`git status`, `git diff`) están permitidas; `git add`, `commit`, `push`, `branch`, `merge`, `rebase`, `stash` y `reset` están prohibidos fuera de `/do-git-flow`.
-- Las skills Kiro leen como contexto básico `.kiro/steering/product.md` (producto y alcance), `tech.md` (stack y arquitectura) y `structure.md` (estructura del repositorio). Las convenciones obligatorias siguen estando en `backend.md` y `frontend.md`.
-- La documentación de cada skill está migrada a la wiki como un tema en `agents_wiki/desarrollo/<skill>/`; `.opencode/skills/` sigue siendo su fuente operativa.
+- `.opencode/skills/` es la fuente operativa de las skills.
+- `/do-sdd` usa las plantillas de `.kiro/settings/templates/specs/` y el steering de `.kiro/steering/` para generar specs en `.kiro/specs/<slug>-N/`.
+- Las skills propias no ejecutan Git salvo `/do-git-flow` (propietario exclusivo).
 
 ---
 
 ## 4. Reglas Absolutas de Git (/do-git-flow)
 
     PROHIBIDO EL GIT MANUAL: Queda estrictamente prohibido ejecutar comandos de Git que modifiquen el repositorio (git branch, git checkout, git merge, git push, git pull, git rebase, git reset, git stash).
-    TODA OPERACIÓN VÍA SKILL: Todo el flujo de ramas, worktrees, commits, merges y publicaciones a producción se realiza exclusivamente mediante la skill /do-git-flow. Las skills Kiro tampoco hacen commits: /kiro-impl delega en /do-git-flow commit.
+    TODA OPERACIÓN VÍA SKILL: Todo el flujo de ramas, worktrees, commits, merges y publicaciones a producción se realiza exclusivamente mediante la skill /do-git-flow. Ninguna otra skill ejecuta comandos Git que modifiquen el repositorio.
     RAMAS BASE Y WORKTREES:
         La carpeta principal (proveedores/) permanece fija en la rama develop y limpia.
         Cada issue se desarrolla en un directorio aislado (worktree) en ../proveedores-wt-<slug>-<N> con sus propios puertos configurados en .env.
@@ -127,16 +123,16 @@ Tests de Integración y E2E (tests/)
 cd tests && npm run test:api
 cd tests && npm run test:e2e
 
-La validación final de una spec con `/kiro-impl` incluye `/kiro-validate-impl`; es un filtro adicional, no sustituye a estos comandos.
+La verificación final de una spec usa estos comandos; no sustituyen a la revisión de código ni a los tests de backend.
 
 ---
 
 ## 7. Metodología de Desarrollo (SDD / Plan)
 
-Flujo de aprobación en tres fases: requisitos → diseño → tareas → implementación. `-y` solo acelera aprobaciones, no salta las compuertas de revisión; la revisión humana es obligatoria en cada fase.
+Flujo de aprobación en tres fases: requisitos → diseño → tareas → implementación. La revisión humana es obligatoria en cada fase.
 
-1. **CRUD / feature completa**: `/do-sdd spec create` encadena `kiro-spec-init → kiro-spec-requirements → kiro-spec-design -y → kiro-spec-tasks -y`, genera requisitos, diseño y tareas en `.kiro/specs/<slug>-N/` y se detiene para revisión humana.
-2. **Implementación**: `/do-sdd spec impl` en conversación limpia (`/clear`) invoca `/kiro-impl` sobre las tareas `- [ ]` de `tasks.md`. Incluye revisión por tarea (`kiro-review`), verificación con evidencia fresca (`kiro-verify-completion`), depuración (`kiro-debug`) y validación final (`kiro-validate-impl`).
+1. **CRUD / feature completa**: `/do-sdd spec create` genera `requirements.md`, `design.md` y `tasks.md` en `.kiro/specs/<slug>-N/` usando las plantillas de `.kiro/settings/templates/specs/` y el steering de `.kiro/steering/`, y se detiene para revisión humana.
+2. **Implementación**: `/do-sdd spec impl` en conversación limpia (`/clear`) ejecuta las tareas pendientes (`- [ ]`) de `tasks.md`. Tras cada tarea lanza los tests de backend (`mvn test` en `backend/`); al finalizar todas, lanza los tests API/E2E en `tests/`.
 3. **Trabajo no CRUD**: genera un plan `plan_<algo>.md` y ejecuta `/do-code impl plan_<algo>.md` en una conversación nueva.
 4. **Revisión de calidad**: ejecuta `/do-code review` antes de finalizar; un subagente revisor verifica el diff y escribe los hallazgos en `review.md`.
 5. **Git**: ninguna de estas skills commitea ni hace push; `/do-git-flow commit` es el único responsable de agrupar y subir los cambios.

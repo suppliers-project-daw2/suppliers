@@ -13,11 +13,11 @@ Se crea el issue con `/do-git-flow issue-create` y se inicia con `/do-git-flow i
 
 ## 2. Especificación
 
-`/do-sdd spec create` encadena `kiro-spec-init`, `kiro-spec-requirements`, `kiro-spec-design` y `kiro-spec-tasks`. Genera requisitos, diseño y tareas en `.kiro/specs/<slug>-N/` y se detiene para revisión humana.
+`/do-sdd spec create` genera `requirements.md`, `design.md` y `tasks.md` en `.kiro/specs/<slug>-N/` usando las plantillas de `.kiro/settings/templates/specs/` y el steering de `.kiro/steering/`, y se detiene para revisión humana.
 
 ## 3. Implementación
 
-`/do-sdd spec impl` invoca `kiro-impl` sobre las tareas pendientes. Cada tarea se implementa con TDD, se revisa con `kiro-review` y se verifica con `kiro-verify-completion`; si algo se bloquea, interviene `kiro-debug`. Al terminar, `kiro-validate-impl` valida la integración de la spec.
+`/do-sdd spec impl` ejecuta las tareas pendientes de `tasks.md`. Tras cada tarea se validan los tests de backend; al finalizar, se ejecutan los tests API/E2E en `tests/`.
 
 ## 4. Revisión y cierre
 
@@ -32,7 +32,5 @@ Se crea el issue con `/do-git-flow issue-create` y se inicia con `/do-git-flow i
 - [/do-sdd](do-sdd/TEMA.md): especificación e implementación del issue.
 - [/do-code](do-code/TEMA.md): planes y revisión de calidad.
 - [/do-git-flow](do-git-flow/TEMA.md): ramas, worktrees, commits y publicación.
-- [k-calidad-codigo](k-calidad-codigo/TEMA.md): criterios de calidad de código.
-- [k-convenciones-backend](k-convenciones-backend/TEMA.md): convenciones del backend.
-- [k-convenciones-frontend](k-convenciones-frontend/TEMA.md): convenciones del frontend.
-- [Skills de Kiro](kiro-spec-init/TEMA.md): la cadena de especificación, implementación y validación.
+
+Las `k-*` y las importadas de `agent-kit` se consultan en `.opencode/skills/`; la página [Skills](skills.md) dice cuál se usa para qué.

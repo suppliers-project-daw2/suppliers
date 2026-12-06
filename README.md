@@ -27,7 +27,7 @@ proveedores/
 ├── README.md               # Documentación principal del proyecto
 ├── agents.config.js        # Configuración del proyecto: carpeta de la wiki
 ├── agents_wiki/            # Wiki OKF: documentación viva del proyecto
-├── .opencode/skills/       # Skills activas: propias + Kiro
+├── .opencode/skills/       # Skills activas del proyecto
 ├── .kiro/                  # SDD (specs), steering y plantillas compartidas
 │   ├── settings/templates/specs/
 │   ├── specs/
@@ -48,13 +48,13 @@ Nota de infraestructura: La configuración de contenedores Docker y scripts de d
 
 2.1. Skills y memoria del agente
 
-    Las skills activas están en .opencode/skills/ (el antiguo .opencode/skillls ya no se usa). Cada skill es un directorio con SKILL.md y se seleccionan por su descripción, leyendo solo las referencias necesarias.
+    Las skills activas están en .opencode/skills/. Cada skill es un directorio con SKILL.md y se seleccionan por su descripción, leyendo solo las referencias necesarias.
 
-    Propias: /do-sdd (spec create / spec impl), /do-code (impl / review), /do-git-flow (único responsable de Git), k-calidad-codigo, k-convenciones-backend y k-convenciones-frontend.
+    Propias del proyecto: /do-sdd (spec create / spec impl), /do-code (impl / review), /do-git-flow (único responsable de Git), k-calidad-codigo, k-convenciones-backend y k-convenciones-frontend.
 
-    Kiro, instaladas con npx cc-sdd@latest --opencode-skills --lang es: kiro-spec-init, kiro-spec-requirements, kiro-spec-design, kiro-spec-tasks, kiro-impl, kiro-review, kiro-verify-completion, kiro-debug y kiro-validate-impl.
+    Importada de agent-kit: global/k-wiki (leer y escribir la wiki). El resto de skills del kit (Angular, Java, Playwright, planes) se importa solo cuando el issue lo necesite.
 
-    Las convenciones de arquitectura están en .kiro/steering/backend.md y .kiro/steering/frontend.md; son la única fuente de verdad para las skills k-convenciones-*. Las skills Kiro leen además product.md, tech.md y structure.md como contexto básico de producto, stack y organización del repositorio.
+    Las convenciones de arquitectura están en .kiro/steering/backend.md y .kiro/steering/frontend.md; son la única fuente de verdad para las skills k-convenciones-*.
 
 2.2. Steering y especificaciones
 
@@ -70,20 +70,18 @@ Nota de infraestructura: La configuración de contenedores Docker y scripts de d
 
 2.3. Flujo de desarrollo (SDD)
 
-    El proyecto sigue un desarrollo dirigido por especificaciones con aprobación humana en cada fase (requisitos → diseño → tareas → implementación). La opción -y solo acelera aprobaciones, no salta las compuertas de revisión.
+    El proyecto sigue un desarrollo dirigido por especificaciones con aprobación humana en cada fase (requisitos → diseño → tareas → implementación).
 
-    1. CRUD / feature completa: /do-sdd spec create encadena las cuatro skills de especificación y genera requisitos, diseño y tareas en .kiro/specs/<slug>-N/; se detiene para revisión humana.
-    2. Implementación: /do-sdd spec impl en una conversación limpia (/clear) invoca /kiro-impl sobre las tareas pendientes de tasks.md, con revisión por tarea (kiro-review), verificación con evidencia fresca (kiro-verify-completion), depuración (kiro-debug) y validación final (kiro-validate-impl).
+    1. CRUD / feature completa: /do-sdd spec create genera requisitos, diseño y tareas en .kiro/specs/<slug>-N/ usando las plantillas de .kiro/settings/templates/specs/ y el steering; se detiene para revisión humana.
+    2. Implementación: /do-sdd spec impl en una conversación limpia (/clear) ejecuta las tareas pendientes de tasks.md; tras cada tarea lanza los tests de backend y al final los tests API/E2E.
     3. Trabajo no CRUD: se genera un plan plan_<algo>.md y se ejecuta /do-code impl plan_<algo>.md en una conversación nueva.
     4. Revisión de calidad: /do-code review antes de finalizar; escribe los hallazgos en review.md.
-    5. Git: /kiro-impl no commitea: marca tareas y deja los cambios para /do-git-flow commit.
+    5. Git: las skills de implementación no commitean; /do-git-flow commit es el único responsable.
     6. Idioma: el agente piensa en inglés y responde en español; todo Markdown de las specs se escribe en el idioma configurado en spec.json.language.
 
 2.4. Wiki del proyecto
 
     La documentación viva está en agents_wiki/, en formato OKF 0.3. agents.config.js declara la carpeta y AGENTS.md manda leer agents_wiki/index.md y agents_wiki/wiki-read.md al empezar cualquier tarea; antes de escribir se lee agents_wiki/wiki-update.md.
-
-    Cada skill activa se documenta como un tema en agents_wiki/desarrollo/<skill>/: su TEMA.md es la entrada y las instrucciones completas, referencias, plantillas y subagentes quedan en páginas internas con tags: [noindex]. .opencode/skills/ sigue siendo la fuente operativa.
 
     Índice: agents_wiki/index.md. Reglas de la wiki: agents_wiki/OKF.md, wiki-read.md y wiki-update.md.
 
@@ -172,7 +170,7 @@ La aplicación se gestiona mediante el script unificado ./devops-desktop.sh, que
     Backend API: http://localhost:8080/api (proxyficado a través de Angular en /api).
 
 8. Flujo de Trabajo en Git (/do-git-flow)
-Atención: Ningún comando de Git que modifique el repositorio se escribe a mano. Se utiliza la skill /do-git-flow, también desde las skills Kiro: /kiro-impl solo marca tareas y delega el commit en /do-git-flow commit.
+Atención: Ningún comando de Git que modifique el repositorio se escribe a mano. Se utiliza la skill /do-git-flow; las demás skills no ejecutan comandos Git que modifiquen el repositorio.
 
     main: Rama por defecto en GitHub y rama de producción.
     develop: Rama de integración local.
@@ -197,7 +195,7 @@ cd backend && mvn package
 cd tests && npm run test:api
 cd tests && npm run test:e2e
 
-    /kiro-validate-impl <feature> actúa como compuerta final de la spec; complementa estos comandos, no los sustituye.
+    Estos comandos verifican la API y la UI; complementan los tests de backend y la revisión de calidad.
     /do-test <tipo> create: Genera la suite de tests unitarios, de arquitectura, API o E2E.
     /do-test <tipo> repair: Analiza fallos de tests y decide si actualizar el test (cambio intencionado) o reparar el código (regresión).
 

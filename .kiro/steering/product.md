@@ -1,6 +1,6 @@
 # product.md — Contexto de producto
 
-Contexto básico de producto para las skills Kiro. Las reglas técnicas detalladas están en `tech.md`, `structure.md`, `backend.md` y `frontend.md`.
+Contexto básico de producto para las skills del proyecto. Las reglas técnicas detalladas están en `tech.md`, `structure.md`, `backend.md` y `frontend.md`.
 
 ## 1. Producto
 

@@ -52,4 +52,4 @@ Este fichero es la **única fuente de verdad** para el frontend. Cualquier compo
 ## 8. Git (regla transversal)
 
 - Ninguna orden de Git que modifique el repositorio se escribe a mano. Todo se hace con `/do-git-flow` (`issue-start`, `update`, `commit`, `issue-finish`, `publish`).
-- `/kiro-impl` solo marca tareas en `tasks.md`: el commit y el push son responsabilidad de `/do-git-flow`.
+- Las skills de implementación no hacen commit ni push: eso es responsabilidad exclusiva de `/do-git-flow`.

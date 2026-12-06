@@ -1,6 +1,6 @@
 # structure.md — Estructura del repositorio
 
-Contexto básico de organización para las skills Kiro. Las convenciones de código están en `backend.md` y `frontend.md`.
+Contexto básico de organización para las skills del proyecto. Las convenciones de código están en `backend.md` y `frontend.md`.
 
 ## 1. Árbol
 
@@ -8,7 +8,7 @@ Contexto básico de organización para las skills Kiro. Las convenciones de cód
 proveedores/
 ├── AGENTS.md                       # Memoria y reglas obligatorias para el agente de IA
 ├── README.md                       # Documentación principal del proyecto
-├── .opencode/skills/               # Skills activas: propias + Kiro (cc-sdd)
+├── .opencode/skills/               # Skills activas del proyecto
 ├── .kiro/
 │   ├── settings/templates/specs/   # Plantillas de requisitos, diseño y tareas
 │   ├── specs/                      # Especificaciones históricas por issue

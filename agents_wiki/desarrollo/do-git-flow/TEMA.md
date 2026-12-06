@@ -5,8 +5,6 @@ description: "Único propietario de Git del proyecto: issues, ramas, worktrees, 
 
 # /do-git-flow
 
-- [instrucciones.md](instrucciones.md): Instrucciones completas de la skill.
-
 ## Idea del tema
 
 Traduce una intención de Git a la secuencia exacta del flujo del proyecto y se detiene ante conflictos o estados anómalos. Prohíbe el Git manual y `git pull`.
@@ -17,4 +15,4 @@ Traduce una intención de Git a la secuencia exacta del flujo del proyecto y se 
 
 **Fuente operativa:** `.opencode/skills/do-git-flow/`.
 
-La skill se carga desde `.opencode/skills/`; esta wiki conserva su documentación para consultarla sin cargarla.
+La skill se carga desde `.opencode/skills/`; esta wiki solo la resume.

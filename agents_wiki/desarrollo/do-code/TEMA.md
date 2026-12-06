@@ -5,9 +5,6 @@ description: "Implementación guiada por un plan y revisión de calidad del cód
 
 # /do-code
 
-- [instrucciones.md](instrucciones.md): Instrucciones completas de la skill.
-- [subagentes/revisor.md](subagentes/revisor.md): Prompt del subagente revisor de `/do-code`.
-
 ## Idea del tema
 
 Ejecuta un plan `plan_*.md` tarea a tarea (`impl`) o audita el diff de la rama contra `develop` con un subagente revisor (`review`).
@@ -18,4 +15,4 @@ Ejecuta un plan `plan_*.md` tarea a tarea (`impl`) o audita el diff de la rama c
 
 **Fuente operativa:** `.opencode/skills/do-code/`.
 
-La skill se carga desde `.opencode/skills/`; esta wiki conserva su documentación para consultarla sin cargarla.
+La skill se carga desde `.opencode/skills/`; esta wiki solo la resume.

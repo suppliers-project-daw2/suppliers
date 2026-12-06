@@ -1,6 +1,6 @@
 ---
 name: do-sdd
-description: Especificar e implementar el issue del worktree actual con cc-sdd. Subcomandos: "spec create" (requisitos, diseño y tareas en .kiro/specs/slug-N/) y "spec impl" (implementa las tareas pendientes).
+description: Especificar e implementar el issue del worktree actual. Subcomandos: "spec create" (requisitos, diseño y tareas en .kiro/specs/slug-N/) y "spec impl" (implementa las tareas pendientes).
 allowed-tools: Bash(gh issue view *), Bash(git branch *), Bash(mvn *), Bash(npm run *), Read, Write, Edit, Skill
 ---
 
@@ -11,15 +11,14 @@ allowed-tools: Bash(gh issue view *), Bash(git branch *), Bash(mvn *), Bash(npm 
 ### `spec create`
 - Obtiene el número del issue activo leyendo el nombre de la rama en el *worktree*.
 - Lee la información del issue mediante GitHub CLI (`gh issue view N`).
-- Encadena las cuatro fases de `cc-sdd`:
-  1. `/kiro-spec-init`: Inicializa el borrador.
-  2. `/kiro-spec-requirements`: Redacta requisitos y criterios de aceptación comprobables con casos de error.
-  3. `/kiro-spec-design -y`: Genera el diseño técnico leyendo previamente la arquitectura en `.kiro/steering/`.
-  4. `/kiro-spec-tasks -y`: Escribe la lista secuencial de tareas pequeñas.
-- Guarda los archivos `requirements.md`, `design.md` y `tasks.md` en `.kiro/specs/<slug>-N/` y se detiene para la revisión humana.
+- Genera la especificación en `.kiro/specs/<slug>-N/` usando las plantillas de `.kiro/settings/templates/specs/` y el contexto de `.kiro/steering/`:
+  1. `requirements.md`: requisitos y criterios de aceptación comprobables, incluyendo casos de error.
+  2. `design.md`: diseño técnico alineado con la arquitectura y convenciones del steering.
+  3. `tasks.md`: lista secuencial de tareas pequeñas y verificables.
+- Guarda los tres archivos y se detiene para la revisión humana.
 
 ### `spec impl`
-- Ejecuta `/kiro-impl` sobre las tareas pendientes (`- [ ]`) en `.kiro/specs/<slug>-N/tasks.md`.
+- Ejecuta las tareas pendientes (`- [ ]`) en `.kiro/specs/<slug>-N/tasks.md`.
 - No realiza commits automáticos de Git por cada tarea.
 - Tras cada tarea ejecutada, lanza `mvn test` en `backend/` (unitarios y ArchUnit) y marca la tarea como hecha.
 - Al finalizar la totalidad de las tareas, ejecuta `npm run test:api` y `npm run test:e2e` en `tests/`.

@@ -1,15 +1,13 @@
 ---
 type: tema
-description: "Especifica e implementa el issue del worktree actual con cc-sdd: requisitos, diseño, tareas e implementación."
+description: "Especifica e implementa el issue del worktree actual: requisitos, diseño, tareas e implementación."
 ---
 
 # /do-sdd
 
-- [instrucciones.md](instrucciones.md): Instrucciones completas de la skill.
-
 ## Idea del tema
 
-Encadena las skills de Kiro para convertir el issue activo en una especificación en `.kiro/specs/<slug>-N/` y, después, implementar sus tareas pendientes.
+Convierte el issue activo en una especificación en `.kiro/specs/<slug>-N/` y, después, implementa sus tareas pendientes.
 
 **Cuándo se usa:** Al empezar un CRUD o feature completa (`spec create`) y al implementar sus tareas en una conversación limpia (`spec impl`).
 

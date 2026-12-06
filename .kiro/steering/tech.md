@@ -1,6 +1,6 @@
 # tech.md — Contexto técnico
 
-Contexto técnico básico para las skills Kiro. Las convenciones detalladas y obligatorias son `backend.md` (Java/SQL) y `frontend.md` (TypeScript/HTML); este fichero resume el stack y la arquitectura.
+Contexto técnico básico para las skills del proyecto. Las convenciones detalladas y obligatorias son `backend.md` (Java/SQL) y `frontend.md` (TypeScript/HTML); este fichero resume el stack y la arquitectura.
 
 ## 1. Stack
 
@@ -87,6 +87,7 @@ Cada worktree se opera con `./devops-desktop.sh` y su propio `.env`:
 ## 8. Git y verificación
 
 - Todo el flujo de ramas, worktrees, commits, merges y publicación se hace con `/do-git-flow` (`issue-create`, `issue-start`, `update`, `commit`, `issue-finish`, `publish`, `bajar`, `subir`). Ninguna otra skill ni el usuario ejecutan Git manual.
-- `/kiro-impl` solo marca tareas en `tasks.md`: puede leer `git status`/`git diff`, pero no ejecuta `add`, `commit`, `push` ni ninguna orden que modifique el repositorio.
+- Las skills de implementación no ejecutan comandos Git que modifiquen el repositorio: pueden leer `git status`/`git diff`, pero no hacen `add`, `commit`, `push`, `branch`, `merge`, `rebase`, `stash` ni `reset`.
+- `/do-git-flow` es el único propietario de Git.
 - Verificación completa: `cd backend && mvn package`, `cd tests && npm run test:api` y `cd tests && npm run test:e2e`.
-- `/kiro-validate-impl <feature>` complementa esos comandos; no los sustituye.
+- Los tests API/E2E complementan los tests de backend y la revisión de calidad; no los sustituyen.
