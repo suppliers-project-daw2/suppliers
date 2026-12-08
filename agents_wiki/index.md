@@ -22,6 +22,7 @@ Aplicación web para la gestión integral de un proveedor de materias primas (ta
 - [/do-sdd](desarrollo/do-sdd/TEMA.md) — Especifica e implementa el issue del worktree actual: requisitos, diseño, tareas e implementación.
 - [/do-code](desarrollo/do-code/TEMA.md) — Implementación guiada por un plan y revisión de calidad del código del issue actual.
 - [/do-git-flow](desarrollo/do-git-flow/TEMA.md) — Único propietario de Git del proyecto: issues, ramas, worktrees, commits, merges y publicación.
+- [backend](backend.md) — Memoria de arquitectura backend con Clean Architecture y JdbcTemplate.
 
 ## La wiki
 
