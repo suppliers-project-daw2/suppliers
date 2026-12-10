@@ -1,0 +1,21 @@
+.c-comunidad-card {
+  display: flex;
+  align-items: center;
+  gap: var(--mlt-sys-margin-3, 1rem);
+  padding: var(--mlt-sys-padding-4, 1rem);
+  background-color: var(--mlt-sys-color-blanco-9, #ffffff);
+  border: 1px solid var(--mlt-sys-color-gris-8, #e0e0e0);
+  border-radius: var(--mlt-sys-border-radius-3, 8px);
+  max-width: 320px;
+
+  &__codigo {
+    font-weight: bold;
+    color: var(--mlt-sys-color-principal-5, #1976d2);
+    font-size: var(--mlt-sys-font-size-5, 1.2rem);
+  }
+
+  &__nombre {
+    font-size: var(--mlt-sys-font-size-4, 1rem);
+    color: var(--mlt-sys-color-gris-1, #171717);
+  }
+}

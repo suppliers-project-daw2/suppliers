@@ -1,7 +1,7 @@
 ---
 name: do-git-flow
-description: Único propietario de Git del proyecto Proveedores. Ejecuta UNA operación del flujo por issue (`issue-create`, `issue-start`, `update`, `commit`, `issue-finish`, `publish`, `bajar`, `subir`) sobre `develop` → `main`, con cada issue en su worktree hermano `../proveedores-wt-<slug>-<N>`. No usa `git pull` ni permite Git manual. Devuelve los comandos ejecutados y un resumen, o un **STOP** con instrucciones si hay conflicto o el repositorio no está en condiciones.
-allowed-tools: Bash(git status:*), Bash(git fetch:*), Bash(git switch:*), Bash(git branch:*), Bash(git merge:*), Bash(git rebase:*), Bash(git push:*), Bash(git commit:*), Bash(git add:*), Bash(git log:*), Bash(git rev-parse:*), Bash(git rev-list:*), Bash(git diff:*), Bash(git remote:*), Bash(git worktree:*), Bash(git -C:*), Bash(gh issue:*), Bash(gh project:*), Bash(bash:*), Bash(mvn:*), Bash(npm run:*), Bash(test:*), AskUserQuestion
+description: Habilidades de flujo git para el proyecto Proveedores (Maderas del Turia). Traduce la intención del usuario a la secuencia exacta de órdenes del flujo, deteniéndose ante conflictos.
+allowed-tools: Bash(git status:*), Bash(git fetch:*), Bash(git switch:*), Bash(git branch:*), Bash(git merge:*), Bash(git rebase:*), Bash(git push:*), Bash(git commit:*), Bash(git add:*), Bash(git log:*), Bash(git rev-parse:*), Bash(git rev-list:*), Bash(git diff:*), Bash(git remote:*), Bash(git worktree:*), Bash(git -C:*), Bash(gh issue:*), AskUserQuestion
 ---
 
 # do-git-flow
@@ -30,6 +30,7 @@ You **MUST** consider the user input before proceeding (if not empty). Argumento
   - ✅ CORRECTO: `publish`
   - ❌ INCORRECTO: `issue-start y commit` (**LIMIT**: exactamente una operación por invocación)
   - ❌ INCORRECTO: `pull` (no es una operación del flujo; `git pull` está prohibido)
+```
 
 ---
 
@@ -71,7 +72,7 @@ You **MUST** consider the user input before proceeding (if not empty). Argumento
 | `bajar` | Baja de GitHub `develop` y `PROD` | — |
 | `subir` | Sube a GitHub `PROD`, `develop` y la rama de feature actual (si la hay) | — |
 
-Notas de compatibilidad: `iniciar <rama>` y `finalizar <rama> "<mensaje>"` siguen aceptándose como equivalentes de bajo nivel de `issue-start`/`issue-finish` cuando el usuario pasa la rama de forma explícita. `release` y `master`/`main` ya no son operaciones separadas: se cubren con `publish`, porque este proyecto no usa rama `release`.
+**Notas de compatibilidad**: `iniciar <rama>` y `finalizar <rama> "<mensaje>"` siguen aceptándose como equivalentes de bajo nivel de `issue-start`/`issue-finish` cuando el usuario pasa la rama de forma explícita. `release` y `master`/`main` ya no son operaciones separadas: se cubren con `publish`, porque este proyecto no usa rama `release`.
 
 ### 1.2 Salida
 
@@ -113,18 +114,25 @@ Notas de compatibilidad: `iniciar <rama>` y `finalizar <rama> "<mensaje>"` sigue
 - Para actualizar una rama desde el remoto usa **siempre** `git fetch --prune` + `git merge --ff-only origin/<rama>` (§2.2).
 - Motivo: así decides tú qué pasa cuando las historias han divergido, en vez de que lo decida la configuración `pull.*` de la máquina.
 
-### 2.2 Receta "actualizar rama oficial desde GitHub"
+### 2.2 Modos de trabajo: simple vs completo
 
-Se usa en todas las operaciones. Para una rama `R` ∈ {`develop`, `PROD`}, siempre en `MAIN`:
+Este skill soporta dos modos de trabajo, determinados por la posición actual y la configuración:
 
-```bash
-git -C MAIN fetch --prune
-git -C MAIN switch R          # si R no existe en local, switch la crea con track a origin/R
-git -C MAIN merge --ff-only origin/R
-```
+**Modo `simple`**: en la carpeta principal y en la rama `develop`. Para cambios pequeños.
 
-- Si el `--ff-only` falla en `PROD` → **STOP** (hay commits locales que no deberían existir).
-- Si el `--ff-only` falla en `develop` → solo es aceptable dentro de `subir` (§5.8.1), donde se resuelve con `rebase`. En cualquier otra operación → **STOP** y recomienda ejecutar `subir` primero.
+- Se trabaja directamente en `develop`.
+- `/do-git-flow commit` agrupa cambios, crea commits con issues y hace push a `origin/develop`.
+- No se crean ramas de issue ni worktrees aparte; el issue número se deduce o se pregunta.
+
+**Modo `completo`**: en una rama de issue con su worktree. Para trabajos largos o aislados.
+
+- Se crea un issue y su rama/worktree con `/do-git-flow issue-start N`.
+- Se trabaja en el `WT`.
+- `/do-git-flow commit` en el worktree crea commits sin type/#N (solo descripción).
+- `/do-git-flow issue-finish N` junta todo en `develop` con squash, cierra el issue y borra el worktree.
+- El modo `completo` usa la receta del skill del profesor `do-git-commit`/`do-git-issue-close` para el manejo de issues.
+
+La forma de trabajar actual y cómo encajan `do-git-flow`, `do-git-issue-create` y `do-git-issue-close` está explicada en la sección «Modos de trabajo» de esta skill.
 
 ### 2.3 Qué merge para qué salto
 
@@ -254,6 +262,8 @@ Objetivo: agrupar por **intención** (no por tipo de fichero), crear commits con
 - Si el push se rechaza en `F` → **STOP** con §5.8.2.
 - En el informe final lista cada commit creado y confirma el push.
 
+**Modo `simple` vs `complete` note**: En el modo `simple` (sobre `develop`), los commits incluyen `type(#N)`. En el modo `complete` (sobre una rama de issue), los commits llevan solo la descripción y el issue se cierra después con `do-git-flow issue-finish`.
+
 ### 5.5 `issue-finish N` (o `finalizar [F] "<mensaje>"`)
 
 Requisito: el worktree **MUST** estar limpio (los cambios ya se han commiteado con `commit`).
@@ -345,7 +355,7 @@ git -C MAIN push
 ### 6.1 Conflicto en `git rebase origin/develop` (en `MAIN`)
 
 ```bash
-# edita cada fichero marcado con <<<<<<< ======= >>>>>>>
+# edita cada fichero marcado con <<<<<<< ======= >>>>>>>>
 git add <fichero>
 git rebase --continue      # repetir si hay más commits en conflicto
 git push
@@ -399,3 +409,5 @@ Responde con:
 - `issue-finish` corre `mvn package` (y API/E2E si la app está arriba) **antes** del squash; tests en rojo o worktree sucio → **STOP**.
 - Worktree sucio (cuando se exige limpio), `MAIN` fuera de `develop`, conflicto o push rechazado fuera de `develop` → **STOP** con las instrucciones literales de §6; **MUST NOT** resolver conflictos, hacer `stash`, `--force` ni abortar merges por tu cuenta.
 - Comandos uno a uno, en orden, parando en el primero que falla.
+
+**Modo simple vs completo**: Para usar el modo `complete` (con issue branches y worktrees), el usuario debe crear la rama y worktree primero con `/do-git-flow issue-start N`. El modo `simple` es el default y funciona directamente sobre `develop` sin crear ramas adicionales.

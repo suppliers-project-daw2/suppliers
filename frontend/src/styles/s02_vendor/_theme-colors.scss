@@ -1,0 +1,10 @@
+@use 'sass:map';
+
+
+$_palettes: (
+  primary: (0: #000000, 10: #001d34, 40: #0d629b, 50: #367bb6, 80: #99cbff, 90: #cfe5ff, 100: #ffffff),
+  tertiary: (0: #000000, 10: #410005, 40: #ac3233, 80: #ffb3af, 100: #ffffff),
+);
+
+$primary-palette: map.get($_palettes, primary);
+$tertiary-palette: map.get($_palettes, tertiary);

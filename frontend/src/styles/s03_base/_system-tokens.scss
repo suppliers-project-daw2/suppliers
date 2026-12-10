@@ -1,0 +1,16 @@
+
+@use "../s01_utilities/index" as utilidades;
+
+:root {
+  --mlt-sys-color-principal-5: #FF6900;
+  --mlt-sys-color-alternativo-5: #2B7FFF;
+  --mlt-sys-color-blanco-9: #ffffff;
+  --mlt-sys-color-gris-1: #171717;
+  --mlt-sys-color-gris-8: #e5e5e5;
+  --mlt-sys-color-gris-9: #f5f5f5;
+
+  --mlt-sys-margin-4: 1.5rem;
+  --mlt-sys-padding-4: 1rem;
+  --mlt-sys-border-radius-4: 6px;
+  --mlt-sys-font-size-4: 1rem;
+}

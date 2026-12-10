@@ -1,0 +1,16 @@
+<div class="g--margin-4">
+  <h2>Comunidades Autónomas</h2>
+
+  <div class="c-comunidad-lista">
+    @for (comunidad of comunidades(); track comunidad.codigo) {
+      <article class="c-comunidad-card">
+        <span class="c-comunidad-card__codigo">{{ comunidad.codigo }}</span>
+        <span class="c-comunidad-card__nombre">{{ comunidad.nombre }}</span>
+
+        <a [routerLink]="['/provincia']" [queryParams]="{ comunidadAutonomaCodigo: comunidad.codigo }">
+          Ver Provincias
+        </a>
+      </article>
+    }
+  </div>
+</div>
