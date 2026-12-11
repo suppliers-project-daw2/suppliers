@@ -1,0 +1,19 @@
+.c-provincia-lista {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+.c-provincia-card {
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 1rem;
+  text-align: center;
+}
+.c-provincia-card__codigo {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: var(--primary-color);
+}
+.c-provincia-card__nombre {
+  margin: 0.5rem 0;
+}

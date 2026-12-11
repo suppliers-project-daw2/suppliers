@@ -14,6 +14,13 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'provincia',
+    loadChildren: () =>
+      import('./features/provincia/paginas/provincia.routes').then(
+        (m) => m.PROVINCIA_ROUTES
+      ),
+  },
+  {
     path: '**',
     redirectTo: 'comunidad-autonoma',
   },
