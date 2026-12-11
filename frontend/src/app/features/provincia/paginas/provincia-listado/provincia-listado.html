@@ -1,0 +1,16 @@
+<div class="g--margin-4">
+  <h2>Provincias</h2>
+
+  <div class="c-provincia-lista">
+    @for (provincia of provincias(); track provincia.codigo) {
+      <article class="c-provincia-card">
+        <span class="c-provincia-card__codigo">{{ provincia.codigo }}</span>
+        <span class="c-provincia-card__nombre">{{ provincia.nombre }}</span>
+
+        <a [routerLink]="['/comunidad-autonoma']" [queryParams]="{ provinciaCodigo: provincia.codigo }">
+          Ver Comunidades Autónomas
+        </a>
+      </article>
+    }
+  </div>
+</div>
