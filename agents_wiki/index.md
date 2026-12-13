@@ -11,6 +11,7 @@ description: " documentación viva del proyecto"
 - [Producto](comun/producto.md)
 - [Glosario](comun/glosario.md)
 - [Decisiones](comun/ADR.md)
+- [Municipios](comun/municipio.md)
 
 ## Skills
 

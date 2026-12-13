@@ -14,6 +14,13 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'municipio',
+    loadChildren: () =>
+      import('./features/municipio/paginas/municipio-listado/municipio.routes').then(
+        (m) => m.MUNICIPIO_ROUTES
+      ),
+  },
+  {
     path: 'provincia',
     loadChildren: () =>
       import('./features/provincia/paginas/provincia.routes').then(
