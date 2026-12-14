@@ -1,29 +1,18 @@
 .c-ubicacion-lista {
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
 }
-.c-ubicacion-card {
+.c-tipo-card {
   border: 1px solid var(--border-color);
-  border-radius: 4px;
+  border-radius: 8px;
   padding: 1rem;
-  text-align: center;
-  min-height: 120px;
+  min-height: 80px;
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
+  font-size: 0.9rem;
 }
-.c-ubicacion-card__codigo {
-  font-weight: bold;
-  font-size: 1.2rem;
-  color: var(--primary-color);
-  margin-bottom: 0.5rem;
-}
-.c-ubicacion-card__nombre {
-  margin: 0.2rem 0;
-}
-.c-ubicacion-card__padre {
-  font-size: 0.8rem;
-  color: var(--gray-color);
-  margin-top: 0.5rem;
-}
+.c--tipo-ca { border-left: 4px solid #e8c14a; background:#fffdf5; }
+.c--tipo-prov { border-left: 4px solid #4a90e2; background:#f0f4f8; }
+.c--tipo-mun { border-left: 4px solid #7ed321; background:#f8f9fa; }

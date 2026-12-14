@@ -1,10 +1,20 @@
 import { Component } from '@angular/core';
 
-interface Ubicacion {
+interface ComunidadAutonoma {
   codigo: string;
   nombre: string;
-  tipo: string;
-  codigoPadre?: string;
+}
+
+interface Provincia {
+  codigo: string;
+  nombre: string;
+  comunidadAutonomaCodigo: string;
+}
+
+interface Municipio {
+  codigo: string;
+  nombre: string;
+  provinciaCodigo: string;
 }
 
 @Component({
@@ -13,15 +23,24 @@ interface Ubicacion {
   styleUrls: ['./ubicacion-listado.scss']
 })
 export class UbicacionListadoComponent {
-  ubicaciones: Ubicacion[] = [
-    { codigo: '1', nombre: 'Provincia de Valencia', tipo: 'PROVINCIA', codigoPadre: undefined },
-    { codigo: '1.1', nombre: 'Municipio de Valencia', tipo: 'MUNICIPIO', codigoPadre: '1' },
-    { codigo: '1.2', nombre: 'Municipio de Castellón', tipo: 'MUNICIPIO', codigoPadre: '1' },
-    { codigo: '2', nombre: 'Provincia de Alicante', tipo: 'PROVINCIA', codigoPadre: undefined },
-    { codigo: '2.1', nombre: 'Municipio de Alicante', tipo: 'MUNICIPIO', codigoPadre: '2' },
-    { codigo: '2.2', nombre: 'Municipio de Elche', tipo: 'MUNICIPIO', codigoPadre: '2' },
-    { codigo: '3', nombre: 'Provincia de Castellón', tipo: 'PROVINCIA', codigoPadre: undefined },
-    { codigo: '3.1', nombre: 'Municipio de Castellón', tipo: 'MUNICIPIO', codigoPadre: '3' },
-    { codigo: '3.2', nombre: 'Municipio de Benicàssim', tipo: 'MUNICIPIO', codigoPadre: '3' },
+  comunidades: ComunidadAutonoma[] = [
+    { codigo: '1', nombre: 'Comunidad Autonoma 1' },
+    { codigo: '2', nombre: 'Comunidad Autonoma 2' },
+    { codigo: '3', nombre: 'Comunidad Autonoma 3' },
+  ];
+
+  provincias: Provincia[] = [
+    { codigo: '1', nombre: 'Provincia 1', comunidadAutonomaCodigo: '1' },
+    { codigo: '2', nombre: 'Provincia 2', comunidadAutonomaCodigo: '1' },
+    { codigo: '3', nombre: 'Provincia 3', comunidadAutonomaCodigo: '2' },
+    { codigo: '4', nombre: 'Provincia 4', comunidadAutonomaCodigo: '3' },
+  ];
+
+  municipios: Municipio[] = [
+    { codigo: '1', nombre: 'Municipio 1', provinciaCodigo: '1' },
+    { codigo: '2', nombre: 'Municipio 2', provinciaCodigo: '1' },
+    { codigo: '3', nombre: 'Municipio 3', provinciaCodigo: '2' },
+    { codigo: '4', nombre: 'Municipio 4', provinciaCodigo: '3' },
+    { codigo: '5', nombre: 'Municipio 5', provinciaCodigo: '4' },
   ];
 }

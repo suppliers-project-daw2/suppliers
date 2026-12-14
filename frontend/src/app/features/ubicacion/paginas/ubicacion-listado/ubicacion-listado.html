@@ -1,15 +1,23 @@
 <div class="g--margin-4">
-  <h2>Ubicaciones</h2>
+  <h2>Ubicaciones - Módulo Modular</h2>
 
   <div class="c-ubicacion-lista">
-    @for (ubicacion of ubicaciones; track ubicacion.codigo) {
-      <article class="c-ubicacion-card">
-        <span class="c-ubicacion-card__codigo">{{ ubicacion.codigo }}</span>
-        <span class="c-ubicacion-card__nombre">{{ ubicacion.nombre }}</span>
-        @if (ubicacion.tipo === 'MUNICIPIO' && ubicacion.codigoPadre) {
-          <span class="c-ubicacion-card__padre">Provincia: {{ ubicacion.codigoPadre }}</span>
-        }
-      </article>
+    @for (ca of comunidades; track ca.codigo) {
+      <div class="c-tipo-card c--tipo-ca">
+        <span>{{ ca.codigo }} - {{ ca.nombre }}</span>
+      </div>
+    }
+
+    @for (prov of provincias; track prov.codigo) {
+      <div class="c-tipo-card c--tipo-prov">
+        <span>{{ prov.codigo }} - {{ prov.nombre }} (CA: {{ prov.comunidadAutonomaCodigo }})</span>
+      </div>
+    }
+
+    @for (mun of municipios; track mun.codigo) {
+      <div class="c-tipo-card c--tipo-mun">
+        <span>{{ mun.codigo }} - {{ mun.nombre }} (Prov: {{ mun.provinciaCodigo }})</span>
+      </div>
     }
   </div>
 </div>
