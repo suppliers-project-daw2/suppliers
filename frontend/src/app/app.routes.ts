@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
 
+import { UBICACION_ROUTES } from './features/ubicacion/ubicacion.routes';
+
 export const routes: Routes = [
   {
     path: '',
@@ -25,6 +27,13 @@ export const routes: Routes = [
     loadChildren: () =>
       import('./features/provincia/paginas/provincia.routes').then(
         (m) => m.PROVINCIA_ROUTES
+      ),
+  },
+  {
+    path: 'ubicacion',
+    loadChildren: () =>
+      import('./features/ubicacion/ubicacion.routes').then(
+        (m) => m.UBICACION_ROUTES
       ),
   },
   {
