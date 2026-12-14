@@ -1,0 +1,15 @@
+<div class="g--margin-4">
+  <h2>Ubicaciones</h2>
+
+  <div class="c-ubicacion-lista">
+    @for (ubicacion of ubicaciones; track ubicacion.codigo) {
+      <article class="c-ubicacion-card">
+        <span class="c-ubicacion-card__codigo">{{ ubicacion.codigo }}</span>
+        <span class="c-ubicacion-card__nombre">{{ ubicacion.nombre }}</span>
+        @if (ubicacion.tipo === 'MUNICIPIO' && ubicacion.codigoPadre) {
+          <span class="c-ubicacion-card__padre">Provincia: {{ ubicacion.codigoPadre }}</span>
+        }
+      </article>
+    }
+  </div>
+</div>
