@@ -9,7 +9,7 @@ description: "Crea un issue de GitHub (gh) o GitLab (glab) y una rama/worktree a
 
 Crea un issue de GitHub o GitLab y, para trabajar en él sin tocar la carpeta del proyecto, una rama y un `git worktree` que salen de `<ramaPrincipalDesarrollo>`.
 
-La forma de trabajar del usuario (modo simple en la rama principal de desarrollo y modo completo con issue, rama y worktree) y cómo encajan `do-git-commit`, `do-git-issue-create` y `do-git-issue-close` está en [`funcionamiento.md`](funcionamiento.md), en esta misma carpeta. **En caso de duda, se lee ese fichero.**
+La forma de trabajar del usuario (modo simple en la rama principal de desarrollo y modo completo con issue, rama y worktree) y cómo encajan `do-git-commit`, `do-git-issue-create` y `do-git-issue-close` está en [`flujo.md`](../flujo.md), en `desarrollo/`. **En caso de duda, se lee ese fichero.**
 
 ## Plataforma: GitHub o GitLab
 

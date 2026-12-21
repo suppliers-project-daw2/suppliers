@@ -11,7 +11,7 @@ description: "Las palabras del proyecto y de su proceso de desarrollo y qué sig
 - **Frontmatter**: cabecera YAML entre dos líneas `---` al principio de una página; lleva `type`, `description` y `tags`.
 - **OKF**: Open Knowledge Format, el formato de la wiki: markdown con frontmatter y un `index.md` en la raíz del bundle.
 - **Pedido**: operación de venta de materia prima; su ciclo de vida tiene siete estados y el stock se descuenta al recibir el primer pago.
-- **Plan**: documento de trabajo que prepara algo que se hará después; vive como `plan_*.md` en la raíz del worktree y no forma parte de la wiki.
+- **Plan**: documento de trabajo que prepara algo que se hará después; vive en `agents_plans/` (o como `plan_*.md` en la raíz del worktree) y no forma parte de la wiki.
 - **Skill**: carpeta con un `SKILL.md` y ficheros de apoyo que el agente carga cuando la necesita.
 - **Steering**: reglas y contexto globales del proyecto en `.kiro/steering/`; `backend.md` y `frontend.md` son la fuente de verdad de sus convenciones.
 - **Stock real restrictivo**: el stock que se muestra es el que existe físicamente; no se vende lo que no hay.

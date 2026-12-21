@@ -1,7 +1,7 @@
 ---
 okf_version: "0.3"
 title: Proveedores (Maderas del Turia)
-description: " documentación viva del proyecto"
+description: "Documentación viva del proyecto."
 ---
 
 # Proveedores (Maderas del Turia)
@@ -11,7 +11,16 @@ description: " documentación viva del proyecto"
 - [Producto](comun/producto.md)
 - [Glosario](comun/glosario.md)
 - [Decisiones](comun/ADR.md)
-- [Municipios](comun/municipio.md)
+- [Compilar y arrancar](comun/compilar-y-arrancar.md)
+- [Backend](backend.md)
+- [Frontend](frontend.md)
+- [Municipios](municipio.md)
+
+## Desarrollo
+
+- [Flujo de trabajo](desarrollo/flujo.md)
+- [Skills](desarrollo/skills.md)
+- [Decisiones de desarrollo](desarrollo/ADR.md)
 
 ## Skills
 

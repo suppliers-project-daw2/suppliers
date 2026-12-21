@@ -19,7 +19,7 @@ Commitea los cambios pendientes agrupándolos por funcionalidad o arreglo. Funci
 - Commits con mensaje sin tipo ni issue y push de la rama.
 - **Nunca** crea ni cierra issues.
 
-La forma de trabajar del usuario (modo `simple` en la rama principal de desarrollo y modo `complete` con issue, rama y worktree) y cómo encajan `do-git-commit`, `do-git-issue-create` y `do-git-issue-close` está en [`funcionamiento.md`](funcionamiento.md), en esta misma carpeta. **En caso de duda, se lee ese fichero.**
+La forma de trabajar del usuario (modo `simple` en la rama principal de desarrollo y modo `complete` con issue, rama y worktree) y cómo encajan `do-git-commit`, `do-git-issue-create` y `do-git-issue-close` está en [`flujo.md`](../flujo.md), en `desarrollo/`. **En caso de duda, se lee ese fichero.**
 
 ## Plataforma: GitHub o GitLab
 

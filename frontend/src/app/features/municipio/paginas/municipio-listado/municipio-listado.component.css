@@ -1,0 +1,78 @@
+.c-municipio-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.c-municipio-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1rem;
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(23, 23, 23, 0.08);
+  transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+}
+
+.c-municipio-card:hover {
+  border-color: #2b7fff;
+  box-shadow: 0 4px 10px rgba(23, 23, 23, 0.12);
+  transform: translateY(-2px);
+}
+
+.c-municipio-card__codigo {
+  padding: 2px 0.5rem;
+  border-radius: 999px;
+  background-color: #dbeafe;
+  color: #1c398e;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.c-municipio-card__nombre {
+  color: #171717;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.c-municipio-card__nombre:hover {
+  color: #1447e6;
+  text-decoration: underline;
+}
+
+.c-municipio-card__acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.c-municipio-card__accion {
+  color: #1447e6;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.c-municipio-card__accion:hover {
+  text-decoration: underline;
+}
+
+.c-municipio-card__borrar {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #c10007;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.c-municipio-card__borrar:hover {
+  text-decoration: underline;
+}

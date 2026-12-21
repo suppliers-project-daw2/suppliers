@@ -1,16 +1,79 @@
-<div class="g--margin-4">
-  <h2>Provincias</h2>
+﻿<section class="c-pagina">
+  <header class="c-pagina__cabecera">
+    <h1 class="c-pagina__titulo">Provincias</h1>
+    <a class="c-boton c-boton--principal" [routerLink]="['/provincias', 'formulario']">
+      Nueva provincia
+    </a>
+  </header>
 
-  <div class="c-provincia-lista">
-    @for (provincia of provincias(); track provincia.codigo) {
-      <article class="c-provincia-card">
-        <span class="c-provincia-card__codigo">{{ provincia.codigo }}</span>
-        <span class="c-provincia-card__nombre">{{ provincia.nombre }}</span>
+  @if (aviso()) {
+    <p class="c-aviso">{{ aviso() }}</p>
+  }
 
-        <a [routerLink]="['/comunidad-autonoma']" [queryParams]="{ provinciaCodigo: provincia.codigo }">
-          Ver Comunidades Autónomas
-        </a>
-      </article>
+  <div class="c-provincia-contenido">
+    <div class="c-tabla-contenedor">
+      <table class="c-tabla">
+        <thead>
+          <tr>
+            <th scope="col">Código</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (provincia of provincias(); track provincia.id) {
+            <tr class="c-tabla__fila"
+              [class.c-tabla__fila--activa]="provincia.id === provinciaSeleccionadaId()">
+              <td class="c-tabla__codigo">{{ provincia.codigo }}</td>
+              <td>
+                <a class="c-tabla__enlace" [routerLink]="['/provincias', provincia.codigo]">
+                  {{ provincia.nombre }}
+                </a>
+                @if (comunidadDe(provincia); as comunidad) {
+                  <a class="c-tabla__sub" [routerLink]="['/comunidades-autonomas', comunidad.codigo]">
+                    {{ comunidad.nombre }}
+                  </a>
+                } @else {
+                  <span class="c-tabla__sub">{{ provincia.comunidadAutonomaId }}</span>
+                }
+              </td>
+              <td class="c-tabla__acciones">
+                <div class="c-tabla__acciones-contenido">
+                  <button type="button" class="c-boton c-boton--secundario"
+                    (click)="cargarMunicipios(provincia)">
+                    Ver municipios
+                  </button>
+                  <a class="c-boton c-boton--secundario"
+                    [routerLink]="['/provincias', 'formulario', provincia.codigo]">Editar</a>
+                  <button type="button" class="c-boton c-boton--peligro" (click)="borrar(provincia)">
+                    Borrar
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="3" class="c-tabla__vacio">No hay provincias.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (provinciaSeleccionada()) {
+      <section class="c-provincia-municipios">
+        <h2 class="c-provincia-municipios__titulo">Municipios de {{ provinciaSeleccionada() }}</h2>
+        <div class="c-provincia-municipios__lista">
+          @for (municipio of municipiosProvincia(); track municipio.codigo) {
+            <a class="c-provincia-municipios__item" [routerLink]="['/municipios', municipio.codigo]">
+              <span class="c-provincia-municipios__codigo">{{ municipio.codigo }}</span>
+              {{ municipio.nombre }}
+            </a>
+          } @empty {
+            <p class="c-vacio">No hay municipios registrados para esta provincia.</p>
+          }
+        </div>
+      </section>
     }
   </div>
-</div>
+</section>

@@ -1,0 +1,33 @@
+<section class="c-pagina">
+  <header class="c-pagina__cabecera">
+    <h1 class="c-pagina__titulo">Municipios</h1>
+    <div class="c-pagina__acciones">
+      <a class="c-boton c-boton--secundario" [routerLink]="['/provincias']">Volver a provincias</a>
+      <a class="c-boton c-boton--principal" [routerLink]="['/municipios', 'formulario']">Nuevo municipio</a>
+    </div>
+  </header>
+
+  @if (aviso()) {
+    <p class="c-aviso">{{ aviso() }}</p>
+  }
+
+  <div class="c-municipio-lista">
+    @for (municipio of municipios(); track municipio.codigo) {
+      <article class="c-municipio-card">
+        <span class="c-municipio-card__codigo">{{ municipio.codigo }}</span>
+        <a class="c-municipio-card__nombre" [routerLink]="['/municipios', municipio.codigo]">
+          {{ municipio.nombre }}
+        </a>
+        <div class="c-municipio-card__acciones">
+          <a class="c-municipio-card__accion"
+            [routerLink]="['/municipios', 'formulario', municipio.codigo]">Editar</a>
+          <button type="button" class="c-municipio-card__borrar" (click)="borrar(municipio)">
+            Borrar
+          </button>
+        </div>
+      </article>
+    } @empty {
+      <p class="c-vacio">No hay municipios registrados.</p>
+    }
+  </div>
+</section>

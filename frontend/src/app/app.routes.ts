@@ -3,32 +3,38 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'comunidad-autonoma',
+    redirectTo: 'comunidades-autonomas',
     pathMatch: 'full',
   },
   {
-    path: 'comunidad-autonoma',
+    path: 'comunidades-autonomas',
     loadChildren: () =>
       import('./features/comunidad-autonoma/paginas/comunidad-autonoma.routes').then(
         (m) => m.COMUNIDAD_AUTONOMA_ROUTES
       ),
   },
+  { path: 'comunidad-autonoma', redirectTo: 'comunidades-autonomas' },
+  { path: 'comunidades', redirectTo: 'comunidades-autonomas' },
   {
-    path: 'municipio',
+    path: 'provincias',
     loadChildren: () =>
-      import('./features/municipio/paginas/municipio-listado/municipio.routes').then(
-        (m) => m.MUNICIPIO_ROUTES
+      import('./features/provincia/paginas/provincia.routes').then((m) => m.PROVINCIA_ROUTES),
+  },
+  { path: 'provincia', redirectTo: 'provincias' },
+  {
+    path: 'ubicacion',
+    loadComponent: () =>
+      import('./features/ubicacion/paginas/ubicacion-listado/ubicacion-listado.component').then(
+        (m) => m.UbicacionListadoComponent
       ),
   },
   {
-    path: 'provincia',
+    path: 'municipios',
     loadChildren: () =>
-      import('./features/provincia/paginas/provincia.routes').then(
-        (m) => m.PROVINCIA_ROUTES
-      ),
+      import('./features/municipio/paginas/municipio.routes').then((m) => m.MUNICIPIO_ROUTES),
   },
   {
     path: '**',
-    redirectTo: 'comunidad-autonoma',
+    redirectTo: 'comunidades-autonomas',
   },
 ];

@@ -1,0 +1,14 @@
+<div class="ficha">
+  <h2>Detalle Comunidad Autónoma</h2>
+  <div class="datos">
+    <p><span class="datos__etiqueta">Código:</span> {{ codigo() }}</p>
+    <p><span class="datos__etiqueta">Nombre:</span> {{ nombre() }}</p>
+    <p><span class="datos__etiqueta">ID:</span> {{ id() }}</p>
+  </div>
+  <div class="c-acciones">
+    <button type="button" class="c-boton c-boton--secundario" (click)="editar()">Editar</button>
+    <button type="button" class="c-boton c-boton--principal" (click)="volverAListado()">
+      Volver al listado
+    </button>
+  </div>
+</div>

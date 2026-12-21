@@ -1,0 +1,52 @@
+<section class="c-pagina">
+  <header class="c-pagina__cabecera">
+    <h1 class="c-pagina__titulo">Seleccionar ubicación</h1>
+  </header>
+
+  <div class="c-formulario">
+    <div class="c-formulario__campo">
+      <label for="comunidad">Comunidad Autónoma</label>
+      <select id="comunidad" name="comunidad" #comunidad [value]="comunidadSeleccionada()"
+        (change)="cambiarComunidad(comunidad.value)">
+        <option value="">Selecciona una comunidad</option>
+        @for (item of comunidades(); track item.codigo) {
+          <option [value]="item.codigo">{{ item.nombre }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="c-formulario__campo">
+      <label for="provincia">Provincia</label>
+      <select id="provincia" name="provincia" #provincia [value]="provinciaSeleccionada()"
+        [disabled]="!comunidadSeleccionada()" (change)="cambiarProvincia(provincia.value)">
+        <option value="">Selecciona una provincia</option>
+        @for (item of provincias(); track item.codigo) {
+          <option [value]="item.codigo">{{ item.nombre }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="c-formulario__campo">
+      <label for="municipio">Municipio</label>
+      <select id="municipio" name="municipio" #municipio [value]="municipioSeleccionado()"
+        [disabled]="!provinciaSeleccionada()" (change)="cambiarMunicipio(municipio.value)">
+        <option value="">Selecciona un municipio</option>
+        @for (item of municipios(); track item.codigo) {
+          <option [value]="item.codigo">{{ item.nombre }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  @if (municipioSeleccionado()) {
+    <aside class="c-resumen">
+      <p class="c-resumen__texto">
+        Has seleccionado <span class="c-resumen__municipio">{{ nombreMunicipio() }}</span>
+        ({{ nombreProvincia() }}, {{ nombreComunidad() }}).
+      </p>
+      <a class="c-boton c-boton--secundario" [routerLink]="['/municipios', municipioSeleccionado()]">
+        Ver ficha del municipio
+      </a>
+    </aside>
+  }
+</section>

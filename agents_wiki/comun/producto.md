@@ -18,6 +18,6 @@ El pedido pasa por `PENDIENTE_DE_PAGO`, `RECIBIDO`, `PENDIENTE_DEL_SEGUNDO_PAGO`
 
 ## Alcance
 
-La aplicación forma parte de un ecosistema de cinco aplicaciones que se comunican por RabbitMQ (Tienda, Fábrica, Proveedores, Transporte y Banco) y expone una API REST con `X-API-Key` para integraciones. El detalle funcional está en `README.md`; la arquitectura, en `.kiro/steering/`.
+La aplicación forma parte de un ecosistema de cinco aplicaciones que se comunican por RabbitMQ (Tienda, Fábrica, Proveedores, Transporte y Banco) y expone una API REST con `X-API-Key` para integraciones. El detalle funcional está en `README.md`; la arquitectura, en esta wiki ([Backend](../backend.md), [Frontend](../frontend.md)).
 
-El repositorio es todavía el esqueleto del proyecto: `backend/`, `frontend/` y `tests/` solo contienen su `.gitkeep`. La arquitectura y las convenciones están definidas en `.kiro/steering/`, pero aún no hay código que las implemente.
+El repositorio ya tiene implementado el módulo de ubicación (comunidad autónoma, provincia y municipio), con CRUD completo en backend y frontend. La arquitectura y las convenciones están en esta wiki: [Backend](../backend.md), [Frontend](../frontend.md) y [Decisiones](ADR.md).

@@ -1,3 +1,8 @@
+---
+type: tecnico
+description: "Las skills del proyecto y para qué se usa cada una."
+---
+
 # Skills del proyecto
 
 | Skill | Uso |

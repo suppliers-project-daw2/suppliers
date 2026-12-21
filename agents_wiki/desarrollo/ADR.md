@@ -1,3 +1,8 @@
+---
+type: decision
+description: "Decisiones sobre cómo se desarrolla y documenta el proyecto."
+---
+
 # Decisiones de desarrollo
 
 ## ADR-03 · La wiki se actualiza por issue

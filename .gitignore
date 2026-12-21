@@ -1,9 +1,13 @@
 # Variables y temporales
 .env
+.env.local
 tmp/
 plan_*.md
 review.md
 *.log
+
+# Configuración local del agente
+opencode.json
 
 # Backend (Spring Boot / Maven)
 backend/target/
@@ -11,11 +15,14 @@ backend/.classpath
 backend/.project
 backend/.settings/
 backend/.factorypath
+*.iml
 
-# Frontend (Angular)
+# Frontend (Angular / PNPM)
 frontend/node_modules/
 frontend/dist/
 frontend/.angular/
+.pnpm-store/
+frontend/package-lock.json
 
 # Tests (Playwright / Node)
 tests/node_modules/
@@ -25,5 +32,10 @@ tests/playwright-report/
 # IDEs
 .idea/
 .vscode/
+.eclipse/
 *.swp
-*.DS_Store
+
+# Sistema y worktrees temporales
+*-wt-*/
+.DS_Store
+Thumbs.db

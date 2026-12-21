@@ -1,0 +1,17 @@
+.ficha {
+  max-width: 400px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  background: #f8f9fa;
+}
+
+.datos p {
+  margin: 8px 0;
+  font-size: 1rem;
+}
+
+.datos__etiqueta {
+  font-weight: 700;
+}

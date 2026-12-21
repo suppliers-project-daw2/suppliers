@@ -1,0 +1,17 @@
+.c-resumen {
+  max-width: 520px;
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: #dbeafe;
+  border: 1px solid #bedbff;
+  border-radius: 6px;
+}
+
+.c-resumen__texto {
+  margin: 0 0 0.5rem;
+  color: #1c398e;
+}
+
+.c-resumen__municipio {
+  font-weight: 600;
+}

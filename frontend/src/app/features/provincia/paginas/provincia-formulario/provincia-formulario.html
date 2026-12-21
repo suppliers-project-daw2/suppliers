@@ -1,0 +1,43 @@
+﻿<section class="c-pagina">
+  <header class="c-pagina__cabecera">
+    <h1 class="c-pagina__titulo">{{ modo === 'crear' ? 'Nueva Provincia' : 'Editar Provincia' }}</h1>
+    <button type="button" class="c-boton c-boton--secundario" (click)="volver()">Volver</button>
+  </header>
+
+  <form class="c-formulario" (submit)="guardar($event)">
+    <div class="c-formulario__campo">
+      <label for="codigo">Código INE</label>
+      <input id="codigo" type="text" name="codigo" [value]="provincia().codigo"
+        (input)="cambiarCodigo($event)" [disabled]="modo === 'editar'"
+        required maxlength="2" pattern="[0-9]{2}" placeholder="Ej. 46" />
+    </div>
+
+    <div class="c-formulario__campo">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" type="text" name="nombre" [value]="provincia().nombre"
+        (input)="cambiarNombre($event)" required maxlength="100" placeholder="Ej. Valencia/València" />
+    </div>
+
+    <div class="c-formulario__campo">
+      <label for="comunidad">Comunidad Autónoma</label>
+      <select id="comunidad" name="comunidadAutonomaId" [value]="provincia().comunidadAutonomaId"
+        (change)="cambiarComunidad($event)" required>
+        <option value="0">Selecciona una comunidad</option>
+        @for (ca of comunidadesAutonomas(); track ca.id ?? ca.codigo) {
+          <option [value]="ca.id ?? 0">{{ ca.nombre }}</option>
+        }
+      </select>
+    </div>
+
+    @if (aviso()) {
+      <p class="c-aviso" role="alert">{{ aviso() }}</p>
+    }
+
+    <div class="c-formulario__acciones">
+      <button type="submit" class="c-boton c-boton--principal">
+        {{ modo === 'crear' ? 'Guardar' : 'Actualizar' }}
+      </button>
+      <button type="button" class="c-boton c-boton--secundario" (click)="cancelar()">Cancelar</button>
+    </div>
+  </form>
+</section>
