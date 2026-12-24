@@ -41,9 +41,22 @@ transacción abierta; si no, Hibernate lanza `Session/EntityManager is closed` o
 - Los códigos oficiales (INE) son `String` para conservar los ceros a la izquierda.
 - Esquema y datos en migraciones SQL de `src/main/resources/db/migration`.
 
-## Errores y validación
+## DTOs, validación y errores
 
-- Bean Validation en los DTO de entrada.
+Los DTO de `internal/controller/dto` son `record` inmutables y se separan por operación:
+`<Entidad>Request` en `POST` (con el código INE validado y los campos obligatorios),
+`<Entidad>UpdateRequest` en `PUT` (solo los campos modificables) y `<Entidad>Response` para la
+salida (`id`, `codigo` como `String` y `nombre`). El controlador valida los DTO de entrada con
+`@Valid` y Bean Validation; por ejemplo, `ComunidadAutonomaRequest` exige un `codigo` de dos
+dígitos y un `nombre` no vacío de hasta 100 caracteres
+(`backend/src/main/java/com/proveedores/location/internal/controller/dto/ComunidadAutonomaRequest.java`).
+
+El código INE es inmutable: el `PUT` lo toma de la ruta (`@PathVariable`) y el DTO de actualización
+no lo incluye; los servicios conservan `existente.getCodigo()` al guardar
+(`backend/src/main/java/com/proveedores/location/internal/domain/service/impl/ComunidadAutonomaServiceImpl.java:49`).
+Así la clave de la entidad no cambia en una actualización y las respuestas siguen devolviendo el
+mismo código con sus ceros a la izquierda.
+
 - `GlobalExceptionHandler` responde `ProblemDetail`: **400** para peticiones inválidas (con la
   lista `errors`) y **422** para reglas de negocio (por ejemplo, borrar algo con hijos).
 
@@ -51,7 +64,12 @@ transacción abierta; si no, Hibernate lanza `Session/EntityManager is closed` o
 
 - `LocationModule` es la API pública del módulo; lo de dentro de `internal/` no se expone.
 - `ApplicationModulesTest` verifica los límites entre módulos.
-- El paquete antiguo `com.proveedores.provincia` está excluido del escaneo de componentes.
+- El backend solo tiene el módulo `location`: los endpoints, modelos, casos de uso y persistencia de
+  comunidad autónoma, provincia y municipio viven bajo `com.proveedores.location` (DTOs `record`,
+  `Controller -> Caso de uso -> Servicio -> Repositorio/DAO` y JPA). No se mantienen paquetes
+  paralelos con implementaciones alternativas de la misma entidad: el código obsoleto se elimina en
+  vez de dejarse desactivado, para evitar implementaciones duplicadas y modelos mutables que puedan
+  reactivarse o confundirse con la API vigente.
 
 ## Cómo se arranca
 
