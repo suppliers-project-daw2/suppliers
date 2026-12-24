@@ -34,6 +34,13 @@ export const routes: Routes = [
       import('./features/municipio/paginas/municipio.routes').then((m) => m.MUNICIPIO_ROUTES),
   },
   {
+    path: 'provincia',
+    loadChildren: () =>
+      import('./features/provincia/paginas/provincia.routes').then(
+        (m) => m.PROVINCIA_ROUTES
+      ),
+  },
+  {
     path: '**',
     redirectTo: 'comunidades-autonomas',
   },
