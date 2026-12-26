@@ -23,9 +23,9 @@ export const routes: Routes = [
   { path: 'provincia', redirectTo: 'provincias' },
   {
     path: 'ubicacion',
-    loadComponent: () =>
-      import('./features/ubicacion/paginas/ubicacion-listado/ubicacion-listado.component').then(
-        (m) => m.UbicacionListadoComponent
+    loadChildren: () =>
+      import('./features/ubicacion/paginas/ubicacion.routes').then(
+        (m) => m.routes
       ),
   },
   {

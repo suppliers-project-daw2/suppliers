@@ -1,4 +1,4 @@
-import { Component, inject,  signal } from '@angular/core';
+import { Component, inject, signal, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { ComunidadAutonomaApi } from '../../../../api/comunidad-autonoma/comunidad-autonoma-api';
@@ -13,8 +13,8 @@ import { Provincia } from '../../../../api/provincia/provincia.model';
   imports: [RouterLink],
   templateUrl: './ubicacion-listado.html',
   styleUrl: './ubicacion-listado.css',
-})
-export class UbicacionListadoComponent  {
+  })
+export class UbicacionListadoComponent {
   private readonly comunidadAutonomaApi = inject(ComunidadAutonomaApi);
   private readonly provinciaApi = inject(ProvinciaApi);
   private readonly municipioApi = inject(MunicipioApi);
@@ -26,6 +26,18 @@ export class UbicacionListadoComponent  {
   readonly comunidades = signal<ComunidadAutonoma[]>([]);
   readonly provincias = signal<Provincia[]>([]);
   readonly municipios = signal<Municipio[]>([]);
+
+  readonly computedNombreComunidad = computed(() =>
+    this.comunidades().find((item) => item.codigo === this.comunidadSeleccionada())?.nombre ?? '',
+  );
+
+  readonly computedNombreProvincia = computed(() =>
+    this.provincias().find((item) => item.codigo === this.provinciaSeleccionada())?.nombre ?? '',
+  );
+
+  readonly computedNombreMunicipio = computed(() =>
+    this.municipios().find((item) => item.codigo === this.municipioSeleccionado())?.nombre ?? '',
+  );
 
   ngOnInit(): void {
     this.comunidadAutonomaApi.listarTodos().subscribe({
@@ -70,17 +82,5 @@ export class UbicacionListadoComponent  {
 
   cambiarMunicipio(codigo: string): void {
     this.municipioSeleccionado.set(codigo);
-  }
-
-  nombreComunidad(): string {
-    return this.comunidades().find((item) => item.codigo === this.comunidadSeleccionada())?.nombre ?? '';
-  }
-
-  nombreProvincia(): string {
-    return this.provincias().find((item) => item.codigo === this.provinciaSeleccionada())?.nombre ?? '';
-  }
-
-  nombreMunicipio(): string {
-    return this.municipios().find((item) => item.codigo === this.municipioSeleccionado())?.nombre ?? '';
   }
 }

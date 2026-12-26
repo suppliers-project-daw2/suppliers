@@ -1,0 +1,70 @@
+<section class="c-pagina">
+  <header class="c-pagina__cabecera">
+    <h1 class="c-pagina__titulo">
+      @if (modoEdicion()) {
+        Editar ubicación
+      } @else {
+        Nueva ubicación
+      }
+    </h1>
+  </header>
+
+  <form class="c-formulario" (ngSubmit)="onGuardar()">
+    <div class="c-formulario__campo">
+      <label for="codigo">Código</label>
+      <input id="codigo" type="text" [value]="form.codigo()" (input)="form.codigo.set($event.target.value)" placeholder="Código interno" />
+    </div>
+
+    <div class="c-formulario__campo">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" type="text" [value]="form.nombre()" (input)="form.nombre.set($event.target.value)" placeholder="Nombre de la ubicación" required />
+    </div>
+
+    <div class="c-formulario__campo">
+      <label for="comunidad">Comunidad Autónoma</label>
+      <select id="comunidad" [value]="selectedComunidad()?.codigo ?? ''" (change)="onComunidadChange($event)">
+        <option value="">Selecciona una comunidad</option>
+        @for (item of comunidades(); track item.codigo) {
+          <option [value]="item.codigo">{{ item.nombre }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="c-formulario__campo" [hidden]="!selectedComunidad()">
+      <label for="provincia">Provincia</label>
+      <select id="provincia" [value]="selectedProvincia()?.codigo ?? ''" (change)="onProvinciaChange($event)">
+        <option value="">Selecciona una provincia</option>
+        @for (item of provincias(); track item.codigo) {
+          <option [value]="item.codigo">{{ item.nombre }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="c-formulario__campo" [hidden]="!selectedProvincia()">
+      <label for="municipio">Municipio</label>
+      <select id="municipio" [value]="selectedMunicipio()?.codigo ?? ''" (change)="onProvinciaChange($event)">
+        <option value="">Selecciona un municipio</option>
+        @for (item of municipios(); track item.codigo) {
+          <option [value]="item.codigo">{{ item.nombre }}</option>
+        }
+      </select>
+    </div>
+
+    @if (!selectedComunidad()) {
+      <p class="c-aviso" role="alert">
+        Selecciona primero una Comunidad Autónoma para ver las provincias.
+      </p>
+    }
+
+    <div class="c-formulario__acciones">
+      <button type="submit" class="c-boton c-boton--principal">
+        @if (modoEdicion()) {
+          Actualizar
+        } @else {
+          Crear
+        }
+      </button>
+      <button type="button" class="c-boton c-boton--secundario" (click)="onCancelar()">Cancelar</button>
+    </div>
+  </form>
+</section>
