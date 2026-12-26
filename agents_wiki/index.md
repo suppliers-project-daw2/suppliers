@@ -5,7 +5,7 @@ Resumen del proyecto de gestión de ventas de materias primas a fábricas de mue
 ## Dominio
 
 - [Glosario](dominio/glosario.md) — Lista de palabras del dominio del proyecto
-- [Comun](comun/compilar-y-arrancar.md) — Cómo compilar y arrancar el proyecto
+- [Comun](comun/compilar-y-arrancar.md) — Instrucciones de compilación y arranque del proyecto, y reorganización de skills
 
 ## Front
 
