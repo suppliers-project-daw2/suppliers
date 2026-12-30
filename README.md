@@ -1,217 +1,401 @@
-# Proveedores: Maderas del Turia — Proyecto DAW2
+# 🪵 Maderas del Turia — Gestión de Proveedores
 
-Aplicación web para la gestión integral de un proveedor de materias primas (tableros, herrajes, barnices, tornillería) que vende a fábricas de muebles con **stock real restrictivo**, desarrollada en la 2ª evaluación del ciclo de Desarrollo de Aplicaciones Web (DAW2).
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![Angular](https://img.shields.io/badge/Angular_17+-DD0031?style=flat-square&logo=angular&logoColor=white)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=flat-square&logo=rabbitmq&logoColor=white)
+![Flyway](https://img.shields.io/badge/Flyway-CC0200?style=flat-square&logo=flyway&logoColor=white)
 
----
+Aplicación web para la **gestión integral de proveedores de materias primas** destinadas a la industria del mueble. Permite administrar el catálogo de productos, el inventario del almacén, las ventas y los pedidos de las fábricas clientes.
 
-## 1. Visión General del Negocio y Ecosistema
-
-El proyecto forma parte de un ecosistema interconectado de 5 aplicaciones independientes desarrolladas en Angular y Spring Boot, que simulan la cadena de suministro comercial del sector del mueble interconectándose a través de RabbitMQ:
-
-* **Tienda**: Vende muebles a particulares sin mantener stock previo (solicita cada unidad a la fábrica).
-* **Fábrica**: Produce muebles bajo pedido y los vende a tiendas, comprando materia prima a los proveedores.
-* **Proveedores (Maderas del Turia)**: Administra el almacén real en Quart de Poblet (Valencia) y vende materias primas a las fábricas.
-* **Transporte (Transportes Levante)**: Realiza los envíos físicos de mercancía entre las distintas empresas.
-* **Banco (Banco Mislata)**: Gestiona las cuentas bancarias, cobros y transferencias de todas las empresas.
-* **Pasarela VISA**: Entorno simulado por el profesorado para cobros con tarjeta en la tienda.
+Desarrollado como proyecto del ciclo formativo de **Desarrollo de Aplicaciones Web (DAW2)**.
 
 ---
 
-## 2. Arquitectura del Repositorio
+## 📑 Índice
 
-El repositorio de la aplicación unifica la capa backend y la capa frontend en un único proyecto:
+- [🪵 Maderas del Turia — Gestión de Proveedores](#-maderas-del-turia--gestión-de-proveedores)
+  - [📑 Índice](#-índice)
+  - [🌐 1. Descripción del proyecto](#-1-descripción-del-proyecto)
+  - [🔗 2. Ecosistema de aplicaciones](#-2-ecosistema-de-aplicaciones)
+    - [Comunicación entre aplicaciones](#comunicación-entre-aplicaciones)
+  - [🏗️ 3. Arquitectura del proyecto](#️-3-arquitectura-del-proyecto)
+    - [3.1. Estructura del repositorio](#31-estructura-del-repositorio)
+    - [3.2. Backend](#32-backend)
+    - [3.3. Frontend](#33-frontend)
+  - [🚀 4. Puesta en marcha](#-4-puesta-en-marcha)
+    - [4.1. Requisitos previos](#41-requisitos-previos)
+    - [4.2. Backend](#42-backend)
+    - [4.3. Frontend](#43-frontend)
+  - [👥 5. Perfiles de usuario](#-5-perfiles-de-usuario)
+    - [🏭 Cliente — Fábrica de muebles](#-cliente--fábrica-de-muebles)
+    - [👷 Trabajador — Maderas del Turia](#-trabajador--maderas-del-turia)
+  - [🤖 6. Flujo de trabajo y herramientas](#-6-flujo-de-trabajo-y-herramientas)
+    - [6.1. Desarrollo de funcionalidades](#61-desarrollo-de-funcionalidades)
+    - [6.2. Mantenimiento y cambios rápidos](#62-mantenimiento-y-cambios-rápidos)
+  - [🛠️ 7. Tecnologías utilizadas](#️-7-tecnologías-utilizadas)
+  - [👨‍💻 8. Información del proyecto](#-8-información-del-proyecto)
+
+---
+
+## 🌐 1. Descripción del proyecto
+
+**Maderas del Turia** es una empresa ficticia dedicada al suministro de materias primas para fábricas de muebles, ubicada en Quart de Poblet (Valencia).
+
+La aplicación gestiona la actividad comercial y logística de la empresa, teniendo como característica principal el uso de **stock real restrictivo**: las operaciones comerciales están condicionadas por las existencias disponibles en el almacén.
+
+Entre las materias primas comercializadas se encuentran:
+
+- Tableros y derivados de la madera.
+- Herrajes y componentes.
+- Barnices y acabados.
+- Tornillería y otros elementos de montaje.
+
+La aplicación forma parte de un ecosistema de empresas interconectadas que simula el funcionamiento de una cadena de suministro del sector del mueble.
+
+## 🔗 2. Ecosistema de aplicaciones
+
+El proyecto forma parte de un ecosistema compuesto por cinco aplicaciones independientes, desarrolladas con Angular y Spring Boot, que intercambian información mediante **RabbitMQ**.
+
+| Aplicación | Responsabilidad |
+|---|---|
+| 🛒 **Tienda** | Comercializa muebles a particulares sin mantener existencias propias. Solicita los productos a las fábricas. |
+| 🏭 **Fábrica** | Fabrica muebles bajo pedido, vende a tiendas y adquiere materias primas de los proveedores. |
+| 🪵 **Proveedores** | Gestiona el almacén, el catálogo de materias primas y las ventas a las fábricas. |
+| 🚚 **Transporte** | Gestiona el transporte físico de mercancías entre las distintas empresas. |
+| 🏦 **Banco** | Administra las cuentas bancarias, los cobros y las transferencias de las empresas. |
+
+Además, el ecosistema dispone de una **pasarela VISA simulada**, proporcionada por el profesorado, para gestionar los pagos con tarjeta de la tienda.
+
+### Comunicación entre aplicaciones
+
+Las aplicaciones mantienen su independencia y se comunican mediante mensajería asíncrona utilizando RabbitMQ, permitiendo coordinar los procesos de negocio entre las distintas empresas.
+
+---
+
+## 🏗️ 3. Arquitectura del proyecto
+
+El repositorio sigue una estructura **monorepo**, agrupando el backend y el frontend en un único proyecto.
+
+La solución utiliza una arquitectura basada en la separación de responsabilidades, con un backend organizado como monolito modular y un frontend desarrollado mediante componentes standalone.
+
+### 3.1. Estructura del repositorio
 
 ```text
-proveedores/
-├── AGENTS.md               # Memoria y reglas de arquitectura para el agente de IA
-├── README.md               # Documentación principal del proyecto
-├── agents.config.js        # Configuración del proyecto: carpeta de la wiki
-├── agents_wiki/            # Wiki OKF: documentación viva del proyecto
-├── .opencode/skills/       # Skills activas del proyecto
-├── .kiro/                  # SDD (specs), steering y plantillas compartidas
-│   ├── settings/templates/specs/
-│   ├── specs/
-│   └── steering/           # product.md, tech.md, structure.md, backend.md y frontend.md
-├── backend/                # API REST en Spring Boot + Java 25 (MariaDB, JPA, Flyway)
+suppliers/
+├── AGENTS.md
+├── README.md
+├── agents.config.json
+│
+├── agents_wiki/
+│   └── ...
+│
+├── .opencode/
+│   └── skills/
+│       ├── angular-developer/
+│       ├── java-spring-framework/
+│       └── ...
+│
+├── backend/
+│   ├── pom.xml
 │   └── src/
-├── frontend/               # Cliente web en Angular (Zona de Clientes y Panel de Trabajador)
-│   └── src/
-├── tests/                  # Suite de tests de API e integración E2E con Playwright
-│   ├── api/
-│   └── e2e/
-└── scripts/                # Scripts Bash para automatizar tarjetas en GitHub Projects
-    ├── issue_create.sh
-    ├── issue_in_progress.sh
-    └── issue_close.sh
+│       └── ...
+│
+└── frontend/
+    ├── package.json
+    └── src/
+        └── ...
+```
 
-Nota de infraestructura: La configuración de contenedores Docker y scripts de despliegue en servidor de producción se gestionan en un repositorio independiente llamado proveedores-devops.
+| Directorio / Archivo | Descripción |
+|---|---|
+| `AGENTS.md` | Directivas generales y contexto para los agentes de desarrollo. |
+| `agents.config.json` | Configuración del repositorio y de las herramientas de agentes. |
+| `agents_wiki/` | Documentación y conocimiento del proyecto indexado mediante OKF. |
+| `.opencode/skills/` | Skills especializadas para el desarrollo con las tecnologías utilizadas. |
+| `backend/` | API REST desarrollada con Spring Boot. |
+| `frontend/` | Aplicación web desarrollada con Angular. |
 
-2.1. Skills y memoria del agente
+### 3.2. Backend
 
-    Las skills activas están en .opencode/skills/. Cada skill es un directorio con SKILL.md y se seleccionan por su descripción, leyendo solo las referencias necesarias.
+El backend está desarrollado con **Java y Spring Boot**, siguiendo una arquitectura de monolito modular.
 
-    Propias del proyecto: /do-sdd (spec create / spec impl), /do-code (impl / review), /do-git-flow (único responsable de Git), k-calidad-codigo, k-convenciones-backend y k-convenciones-frontend.
+Cada módulo representa una funcionalidad o área de negocio independiente, delimitada mediante paquetes y con una API pública propia.
 
-    Importada de agent-kit: global/k-wiki (leer y escribir la wiki). El resto de skills del kit (Angular, Java, Playwright, planes) se importa solo cuando el issue lo necesite.
+**Organización por módulos**
 
-    Las convenciones de arquitectura están en .kiro/steering/backend.md y .kiro/steering/frontend.md; son la única fuente de verdad para las skills k-convenciones-*.
+Los módulos se encuentran dentro del paquete raíz:
 
-2.2. Steering y especificaciones
+```text
+es.empresa.suppliers.<modulo>
+```
 
-    Steering (.kiro/steering/): reglas y contexto globales del proyecto, siempre vigentes. Ficheros disponibles:
+El paquete raíz de cada módulo actúa como su punto de acceso público y expone los DTO necesarios para la comunicación con otros módulos.
 
-    backend.md: arquitectura Spring Boot, reglas de dominio, persistencia, API, RabbitMQ y tests.
-    frontend.md: arquitectura Angular, componentes, estado, API, rutas, estilos y E2E.
-    product.md: producto, usuarios, alcance y reglas de negocio.
-    tech.md: stack, arquitectura y entorno de desarrollo.
-    structure.md: estructura del repositorio y ubicación de cada tipo de cambio.
+**Flujo de ejecución**
 
-    Specs (.kiro/specs/): proceso formal de cada feature (requisitos, diseño y tareas) generado por /do-sdd. Es histórico: una vez cerrado el issue, la fuente de verdad es el código.
+Las peticiones siguen un flujo de responsabilidades dividido en capas:
 
-2.3. Flujo de desarrollo (SDD)
+```text
+HTTP Request
+     │
+     ▼
+ Controller
+     │
+     ▼
+  UseCase
+     │
+     ▼
+  Service
+     │
+     ▼
+RepositoryImpl
+     │
+     ▼
+  DaoImpl
+     │
+     ▼
+ EntityManager
+```
 
-    El proyecto sigue un desarrollo dirigido por especificaciones con aprobación humana en cada fase (requisitos → diseño → tareas → implementación).
+**Principales decisiones técnicas**
 
-    1. CRUD / feature completa: /do-sdd spec create genera requisitos, diseño y tareas en .kiro/specs/<slug>-N/ usando las plantillas de .kiro/settings/templates/specs/ y el steering; se detiene para revisión humana.
-    2. Implementación: /do-sdd spec impl en una conversación limpia (/clear) ejecuta las tareas pendientes de tasks.md; tras cada tarea lanza los tests de backend y al final los tests API/E2E.
-    3. Trabajo no CRUD: se genera un plan plan_<algo>.md y se ejecuta /do-code impl plan_<algo>.md en una conversación nueva.
-    4. Revisión de calidad: /do-code review antes de finalizar; escribe los hallazgos en review.md.
-    5. Git: las skills de implementación no commitean; /do-git-flow commit es el único responsable.
-    6. Idioma: el agente piensa en inglés y responde en español; todo Markdown de las specs se escribe en el idioma configurado en spec.json.language.
+- **Separación de responsabilidades:** cada capa tiene una función concreta dentro de la aplicación.
+- **Inversión de dependencias (DIP):** las interfaces de los repositorios se definen en `domain` y sus implementaciones se encuentran en `persistence`.
+- **Persistencia:** acceso a datos mediante JPA y consultas directas utilizando `EntityManager`.
+- **Control de versiones de la base de datos:** migraciones gestionadas mediante Flyway.
+- **Validación del esquema:** Hibernate utiliza `spring.jpa.hibernate.ddl-auto=validate` para comprobar la correspondencia entre las entidades y la estructura de la base de datos.
 
-2.4. Wiki del proyecto
+### 3.3. Frontend
 
-    La documentación viva está en agents_wiki/, en formato OKF 0.3. agents.config.js declara la carpeta y AGENTS.md manda leer agents_wiki/index.md y agents_wiki/wiki-read.md al empezar cualquier tarea; antes de escribir se lee agents_wiki/wiki-update.md.
+El frontend está desarrollado con **Angular 17+**, utilizando componentes standalone y un modelo de reactividad basado en Signals.
 
-    Índice: agents_wiki/index.md. Reglas de la wiki: agents_wiki/OKF.md, wiki-read.md y wiki-update.md.
+**Principales decisiones técnicas**
 
-3. Perfiles de Usuario y Funcionalidades
-Cliente (Fábrica de Muebles)
+| Área | Implementación |
+|---|---|
+| Componentes | Standalone Components. |
+| Detección de cambios | `ChangeDetectionStrategy.OnPush`. |
+| Inyección de dependencias | Función `inject()`. |
+| Estado reactivo | `signal()` y `computed()`. |
+| Entradas de componentes | `input()`. |
+| Navegación | Angular Router. |
+| Carga de funcionalidades | Lazy Loading mediante `loadChildren`. |
+| Control Flow | `@if`, `@for` y `@empty`. |
+| Estilos | Metodología BEM con prefijo `.c-`. |
 
-    Navegación pública: Consulta del catálogo de materiales con stock disponible y precios con IVA sin registro previo.
-    Registro y Autenticación: Alta mediante CIF, IBAN, dirección de entrega normalizada del INE y contraseña.
-    Carrito y Pedidos: Añadido de artículos al carrito, tramitación de pedidos con opción de pago único o en 2 plazos del 50%.
-    Integración API: Acceso programático mediante la cabecera X-API-Key para consultar el catálogo, realizar pedidos y cancelarlos si están sin pagar.
-    Documentación: Descarga en PDF de facturas emitidas y albaranes de envío.
+Las rutas de cada funcionalidad se organizan en archivos independientes:
 
-Trabajador (Maderas del Turia)
+```text
+paginas/
+└── <funcionalidad>/
+    └── <funcionalidad>.routes.ts
+```
 
-    Acceso predeterminado: Credenciales iniciales admin / admin.
-    Gestión de Almacén: Alta de materiales, bultos (medidas/pesos), categorías y registro de EntradaMaterial para incrementar existencias.
-    Operativa de Ventas: Confirmación de transferencias, marcado de pedidos preparados y contratación del transporte.
-    Contabilidad: Consulta y desglose del IVA trimestral a pagar a Hacienda y conciliación del saldo teórico en el banco.
-
-4. Ciclo de Vida del Pedido
-El pedido es la entidad central del sistema y pasa por 7 estados estrictamente definidos:
-
-               [ PENDIENTE_DE_PAGO ] ──────────► [ CANCELADO ] (Solo sin confirmar)
-                        │
-       (Llega 1.er pago: 50% o 100%)
-                        ▼
-                   [ RECIBIDO ] ─── (Factura emitida y Stock descontado)
-                        │
-      ┌─────────────────┴─────────────────┐
-      │ (Falta 50% restante)              │ (Pagado 100%)
-      ▼                                   ▼
-[ PENDIENTE_DEL_SEGUNDO_PAGO ]     [ PREPARADO ]
-      │ (Llega 2º pago)                   │
-      └─────────────────┬─────────────────┘
-                        ▼ (Recogida del transportista)
-                   [ ENVIADO ] ─── (Albarán emitido)
-                        │
-                        ▼ (Entrega en la fábrica cliente)
-                  [ ENTREGADO ]
-
-5. Modelo de Entidades de Base de Datos
-
-    Clientes y Usuarios: Cliente (con CIF e apiKey), Trabajador.
-    Catálogo y Almacén: Material (precio, unidad, stock, bulto), Categoria, CategoriaMaterial, EntradaMaterial, Foto.
-    Ventas y Carrito: Carrito, LineaCarrito, Pedido, LineaPedido, Pago.
-    Logística y Compras: Compra (al transporte), Expedicion, Bulto, PagoCompra, FacturaRecibida, PagoFactura.
-    Configuración y Ubicaciones INE: Configuracion, ComunidadAutonoma, Provincia, Municipio.
-
-6. Integraciones (API REST y RabbitMQ)
-Endpoints API REST (cabecera X-API-Key obligatoria)
-
-    GET /api/materiales: Consulta del catálogo con precios y existencias.
-    POST /api/pedidos: Creación de un pedido (devuelve el IBAN y el número de pedido como concepto).
-    POST /api/pedidos/{numero}/cancelacion: Cancelación de un pedido en estado PENDIENTE_DE_PAGO.
-
-RabbitMQ — Escucha
-
-    comercio.transferencia.recibida.{CIF} (Banco): Registra pagos entrantes en el pedido indicado en el concepto.
-    comercio.pedido.estado.{CIF} (Transporte): Actualiza el estado de las compras y expediciones.
-    comercio.factura.emitida.{CIF} (Transporte): Asocia la factura del envío a la compra correspondiente.
-
-RabbitMQ — Publicación
-
-    comercio.pedido.estado.{CIFfabrica} (Fábrica): Notifica los cambios de estado del pedido (RECIBIDO, PREPARADO, ENVIADO, ENTREGADO, CANCELADO).
-    comercio.factura.emitida.{CIFfabrica} (Fábrica): Envía los datos de la factura tras la confirmación del pedido.
-
-7. Entorno de Desarrollo Local (devops-desktop.sh)
-La aplicación se gestiona mediante el script unificado ./devops-desktop.sh, que orquesta los tres servidores locales (MariaDB en Docker, backend Spring Boot y frontend Angular):
-
-# Compilar y arrancar la aplicación completa con datos de prueba
-./devops-desktop.sh deploy
-
-# Comprobar el estado de los tres servidores
-./devops-desktop.sh status
-
-# Mostrar los últimos logs del backend
-./devops-desktop.sh log
-
-# Parar la aplicación conservando los datos de la base de datos
-./devops-desktop.sh undeploy
-
-# Borrar la base de datos del worktree para reiniciar con datos de prueba
-./devops-desktop.sh delete-db
-
-    Frontend: http://localhost:4200 (o el puerto asignado en el .env de tu worktree).
-    Backend API: http://localhost:8080/api (proxyficado a través de Angular en /api).
-
-8. Flujo de Trabajo en Git (/do-git-flow)
-Atención: Ningún comando de Git que modifique el repositorio se escribe a mano. Se utiliza la skill /do-git-flow; las demás skills no ejecutan comandos Git que modifiquen el repositorio.
-
-    main: Rama por defecto en GitHub y rama de producción.
-    develop: Rama de integración local.
-    Worktrees independientes: Cada issue se desarrolla en un directorio aislado (../proveedores-wt-<slug>-<N>) con sus propios puertos asignados en .env.
-
-Comandos del ciclo de vida de un Issue:
-
-    Crear el Issue: /do-git-flow issue-create "Título" "Descripción" [feature|bug]
-    Iniciar el Issue: /do-git-flow issue-start N (Crea rama y worktree desde develop)
-    Sincronizar cambios: /do-git-flow update (Trae lo último de develop a la rama)
-    Hacer Commits y Push: /do-git-flow commit (Agrupa cambios y sube a GitHub)
-    Finalizar el Issue: /do-git-flow issue-finish N (Pasa tests, squash merge a develop y borra worktree)
-    Publicar a Producción: /do-git-flow publish (Avanza main hasta develop)
-
-9. Estrategia de Testing
-El proyecto aplica cuatro niveles de verificación automatizada:
-
-# Unitarios y Arquitectura (JUnit 5, Mockito, ArchUnit)
-cd backend && mvn package
-
-# Tests de API REST y E2E en navegador Chromium (Playwright)
-cd tests && npm run test:api
-cd tests && npm run test:e2e
-
-    Estos comandos verifican la API y la UI; complementan los tests de backend y la revisión de calidad.
-    /do-test <tipo> create: Genera la suite de tests unitarios, de arquitectura, API o E2E.
-    /do-test <tipo> repair: Analiza fallos de tests y decide si actualizar el test (cambio intencionado) o reparar el código (regresión).
-
-10. Despliegue en Producción (devops-cloud.sh)
-El despliegue en servidor de producción se gestiona desde el repositorio proveedores-devops:
-
-# En el ordenador local o servidor remoto:
-./devops-cloud.sh deploy main
-./devops-cloud.sh status main
-./devops-cloud.sh log main
-./devops-cloud.sh undeploy main
-
-Autor
-
-    Desarrollado por: **Jorge Pérez**
-    Curso: DAW2 — CIPFP Mislata (2ª Evaluación)
-
+Esta organización permite mantener las funcionalidades desacopladas y facilita la evolución del frontend.
 
 ---
+
+## 🚀 4. Puesta en marcha
+
+### 4.1. Requisitos previos
+
+Antes de ejecutar el proyecto, es necesario disponer de:
+
+- Java 17/21.
+- Maven.
+- Node.js 18 o superior.
+- npm.
+- Una base de datos relacional compatible con la configuración del proyecto.
+- RabbitMQ en ejecución.
+
+### 4.2. Backend
+
+1. Acceder al directorio del backend:
+
+```bash
+cd backend
+```
+
+2. Configurar las credenciales y los parámetros de conexión de la base de datos y RabbitMQ en `src/main/resources/application.yml` o mediante variables de entorno.
+
+3. Ejecutar la aplicación:
+
+```bash
+./mvnw spring-boot:run
+```
+
+En Windows:
+
+```bash
+mvnw.cmd spring-boot:run
+```
+
+### 4.3. Frontend
+
+1. Acceder al directorio del frontend:
+
+```bash
+cd frontend
+```
+
+2. Instalar las dependencias:
+
+```bash
+npm install
+```
+
+3. Iniciar el servidor de desarrollo:
+
+```bash
+npm start
+```
+
+La aplicación estará disponible por defecto en:
+
+```text
+http://localhost:4200
+```
+
+> **Nota:** El backend, la base de datos y RabbitMQ deben estar correctamente configurados y en ejecución para disponer de todas las funcionalidades de la aplicación.
+
+---
+
+## 👥 5. Perfiles de usuario
+
+La aplicación contempla dos perfiles principales, diferenciados por sus responsabilidades dentro del sistema.
+
+### 🏭 Cliente — Fábrica de muebles
+
+Las fábricas utilizan la aplicación para consultar y adquirir materias primas.
+
+Sus principales operaciones son:
+
+- Consultar el catálogo público de materias primas.
+- Consultar la disponibilidad de productos.
+- Gestionar el carrito de compra.
+- Realizar pedidos al proveedor.
+- Integrarse programáticamente mediante la API utilizando la cabecera `X-API-Key`.
+
+### 👷 Trabajador — Maderas del Turia
+
+Los trabajadores gestionan la operativa interna de la empresa.
+
+Sus principales operaciones son:
+
+- Gestionar los materiales del catálogo.
+- Administrar el almacén y sus existencias.
+- Registrar entradas y salidas de mercancía.
+- Gestionar los bultos.
+- Administrar las ventas y preparar pedidos.
+- Confirmar transferencias bancarias.
+- Gestionar las operaciones contables.
+
+---
+
+## 🤖 6. Flujo de trabajo y herramientas
+
+El desarrollo del proyecto utiliza **Git, GitHub y agentes de IA** para organizar las tareas, mantener la documentación y facilitar la implementación de funcionalidades.
+
+El trabajo se organiza mediante Issues y ramas o worktrees independientes, siguiendo las directivas definidas en `AGENTS.md`.
+
+### 6.1. Desarrollo de funcionalidades
+
+Para implementar nuevas funcionalidades o resolver incidencias se sigue este flujo:
+
+**1. Crear una Issue y su Worktree**
+
+Se genera una tarea en GitHub y se prepara un entorno de trabajo aislado:
+
+```text
+/do-git-issue-create "tipo(ámbito): descripción del trabajo"
+```
+
+**2. Planificar e implementar**
+
+Dentro del directorio del worktree se ejecutan los comandos:
+
+```text
+/do-plan
+/do-plan-aplicar
+```
+
+Estos comandos permiten definir el trabajo y aplicar la implementación correspondiente.
+
+**3. Guardar los cambios y actualizar la documentación**
+
+Una vez terminada la implementación:
+
+```text
+/do-git-commit
+/do-wiki-update
+```
+
+**4. Cerrar la Issue y fusionar los cambios**
+
+Desde el directorio principal del repositorio:
+
+```bash
+cd ../suppliers
+```
+
+Ejecutar:
+
+```text
+/do-git-issue-close <NÚMERO_DE_ISSUE>
+```
+
+Este paso permite finalizar la tarea y completar el proceso de integración.
+
+### 6.2. Mantenimiento y cambios rápidos
+
+Para modificaciones pequeñas que no requieren un entorno de trabajo independiente, como actualizaciones de documentación o reorganización de skills, se permite trabajar directamente sobre la rama `develop`.
+
+El flujo es el siguiente:
+
+1. Realizar los cambios necesarios en los archivos.
+2. Ejecutar:
+
+```text
+/do-git-commit
+```
+
+Este comando automatiza la creación de la Issue en GitHub, el registro del commit y el cierre de la tarea.
+
+---
+
+## 🛠️ 7. Tecnologías utilizadas
+
+| Tecnología | Uso |
+|---|---|
+| Java | Lenguaje de programación del backend. |
+| Spring Boot | Desarrollo de la API REST. |
+| JPA | Persistencia y acceso a datos. |
+| EntityManager | Ejecución de consultas y operaciones sobre la base de datos. |
+| Flyway | Gestión de migraciones de base de datos. |
+| Angular | Desarrollo de la aplicación web. |
+| TypeScript | Lenguaje de programación del frontend. |
+| RabbitMQ | Comunicación asíncrona entre aplicaciones. |
+| Git | Control de versiones. |
+| GitHub | Gestión de código, Issues y colaboración. |
+| OpenCode / Agent Kit | Asistencia y automatización del flujo de desarrollo. |
+
+---
+
+
+## 👨‍💻 8. Información del proyecto
+
+| Dato | Información |
+|---|---|
+| **Realizado por** | Jorge Pérez |
+| **Ciclo formativo** | Desarrollo de Aplicaciones Web |
+| **Curso** | 2.º DAW |
+| **Módulo** | Proyecto |
+| **Proyecto** | Maderas del Turia — Gestión de Proveedores |
+| **Curso académico** | 2026-2027 |
+
+---
+
+**Proyecto académico — Desarrollo de Aplicaciones Web (DAW2)**
+
+*Gestión de proveedores y suministro de materias primas para la industria del mueble.*
